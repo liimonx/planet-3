@@ -1,0 +1,174 @@
+# Components
+
+All section components live in `src/components/sections/`. They are **server components** by default and receive typed props from the parent page.
+
+---
+
+## Section Components
+
+### `Navbar`
+
+Displays the site logo, navigation links, and a CTA button.
+
+Props:
+```ts
+{
+  siteName: string
+  logo: SanityImageSource
+  ctaLabel: string
+  ctaUrl: string
+}
+```
+
+Atomix components used: `Button`, `Container`
+
+---
+
+### `Hero`
+
+Full-width banner with headline, subheadline, and a CTA button.
+
+Props:
+```ts
+{
+  headline: string
+  subheadline: string
+  ctaLabel: string
+  ctaUrl: string
+  backgroundImage: SanityImageSource
+}
+```
+
+Atomix components used: `Button`, `Container`, `Heading`, `Text`
+
+---
+
+### `Packages`
+
+Pricing cards grid showing internet plans.
+
+Props:
+```ts
+{
+  packages: Array<{
+    name: string
+    price: number
+    speed: string
+    features: string[]
+    badge?: string
+    isHighlighted: boolean
+    ctaLabel: string
+  }>
+}
+```
+
+Atomix components used: `Card`, `Badge`, `Button`, `Grid`
+
+---
+
+### `Features`
+
+Icon grid highlighting key service benefits.
+
+Props:
+```ts
+{
+  features: Array<{
+    title: string
+    description: string
+    icon: string
+  }>
+}
+```
+
+Atomix components used: `Card`, `Icon`, `Grid`
+
+---
+
+### `Testimonials`
+
+Customer review cards in a responsive grid or carousel.
+
+Props:
+```ts
+{
+  testimonials: Array<{
+    name: string
+    avatar: SanityImageSource
+    quote: string
+    rating: number
+  }>
+}
+```
+
+Atomix components used: `Card`, `Avatar`, `Rating`
+
+---
+
+### `Faq`
+
+Accordion-style frequently asked questions.
+
+Props:
+```ts
+{
+  items: Array<{
+    question: string
+    answer: string
+  }>
+}
+```
+
+Atomix components used: `Accordion`
+
+---
+
+### `Footer`
+
+Site footer with links, social icons, and copyright.
+
+Props:
+```ts
+{
+  copyright: string
+  links: Array<{ label: string; url: string }>
+  socialLinks: Array<{ platform: string; url: string }>
+}
+```
+
+Atomix components used: `Container`, `Link`, `Icon`
+
+---
+
+## Shared UI
+
+### `PortableTextRenderer`
+
+Wraps Sanity's `PortableText` component with Atomix typography styles for rendering rich text fields.
+
+```tsx
+// src/components/ui/PortableTextRenderer.tsx
+import { PortableText } from 'next-sanity'
+
+export function PortableTextRenderer({ value }: { value: unknown }) {
+  return <PortableText value={value} />
+}
+```
+
+---
+
+## Component Data Flow
+
+```
+page.tsx (async server component)
+  └── fetches all section data via GROQ
+  └── passes typed props to each section
+
+  ├── <Navbar {...navbarData} />
+  ├── <Hero {...heroData} />
+  ├── <Packages packages={packagesData} />
+  ├── <Features features={featuresData} />
+  ├── <Testimonials testimonials={testimonialsData} />
+  ├── <Faq items={faqData} />
+  └── <Footer {...footerData} />
+```
