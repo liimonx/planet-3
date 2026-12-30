@@ -1,28 +1,37 @@
-'use client'
+"use client";
 
-import { Hero, Button } from '@shohojdhara/atomix'
-import { urlFor } from '@/sanity/lib/image'
-import type { SanityImageSource } from '@sanity/image-url'
+import { Hero, Button } from "@shohojdhara/atomix";
+import { urlFor } from "@/sanity/lib/image";
+import type { SanityImageSource } from "@sanity/image-url";
 
 interface HeroSectionProps {
-  headline: string
-  subheadline: string
-  ctaLabel: string
-  ctaUrl: string
-  backgroundImage?: SanityImageSource
+  headline: string;
+  subheadline: string;
+  ctaLabel: string;
+  ctaUrl: string;
+  backgroundImage?: SanityImageSource;
 }
 
-export function HeroSection({ headline, subheadline, ctaLabel, ctaUrl, backgroundImage }: HeroSectionProps) {
+export function HeroSection({
+  headline,
+  subheadline,
+  ctaLabel,
+  ctaUrl,
+  backgroundImage,
+}: HeroSectionProps) {
   return (
     <Hero
+      fullViewportHeight
       title={headline}
-      subtitle={subheadline}
-      backgroundImageSrc={backgroundImage ? urlFor(backgroundImage).width(1920).url() : undefined}
+      text={subheadline}
+      backgroundImageSrc={
+        backgroundImage ? urlFor(backgroundImage).width(1920).url() : undefined
+      }
       actions={
-        <Button as="a" href={ctaUrl} variant="primary" size="lg">
+        <Button as="a" href={ctaUrl} variant="primary" glass size="lg">
           {ctaLabel}
         </Button>
       }
     />
-  )
+  );
 }

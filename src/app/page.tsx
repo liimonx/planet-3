@@ -27,6 +27,8 @@ export default async function HomePage() {
     sanityFetch(footerQuery),
   ])
 
+  const siteCta = siteSettings as { ctaLabel?: string; ctaUrl?: string } | null
+
   return (
     <>
       {siteSettings && (
@@ -46,7 +48,13 @@ export default async function HomePage() {
           backgroundImage={(hero as any).backgroundImage}
         />
       )}
-      {packages && <PackagesSection packages={packages as any} />}
+      {packages && (
+        <PackagesSection
+          packages={packages as any}
+          ctaLabel={siteCta?.ctaLabel}
+          ctaUrl={siteCta?.ctaUrl}
+        />
+      )}
       {features && <FeaturesSection features={features as any} />}
       {testimonials && <TestimonialsSection testimonials={testimonials as any} />}
       {faq && <FaqSection items={faq as any} />}

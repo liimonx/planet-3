@@ -62,7 +62,7 @@ Props:
 }
 ```
 
-Atomix components used: `Card`, `Badge`, `Button`, `Grid`
+Atomix components used: `Card`, `Badge`, `Icon`, `Container`, `SectionIntro`, `Grid`, `GridCol`
 
 ---
 

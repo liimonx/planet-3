@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Providers } from '@/components/ui/Providers'
-import '@shohojdhara/atomix/styles'
-import './globals.css'
+import './globals.scss'
 
 export const metadata: Metadata = {
   title: 'ISP Landing Page',

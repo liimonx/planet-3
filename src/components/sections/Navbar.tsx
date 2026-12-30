@@ -1,6 +1,6 @@
 'use client'
 
-import { Navbar, Nav, NavItem, Button, Container } from '@shohojdhara/atomix'
+import { Navbar, Nav, NavItem, Button, Container, ColorModeToggle } from '@shohojdhara/atomix'
 import type { SanityImageSource } from '@sanity/image-url'
 import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
@@ -14,10 +14,10 @@ interface NavbarSectionProps {
 
 export function NavbarSection({ siteName, logo, ctaLabel, ctaUrl }: NavbarSectionProps) {
   return (
-    <Navbar>
+    <Navbar position='fixed' glass>
       <Container>
-        <div className="flex items-center justify-between w-full">
-          <div className="flex items-center gap-2">
+        <div className="u-flex u-items-center u-justify-between u-w-full">
+          <div className="u-flex u-items-center u-gap-2">
             {logo && (
               <Image
                 src={urlFor(logo).width(120).url()}
@@ -26,7 +26,7 @@ export function NavbarSection({ siteName, logo, ctaLabel, ctaUrl }: NavbarSectio
                 height={40}
               />
             )}
-            {!logo && <span className="font-bold text-xl">{siteName}</span>}
+            {!logo && <span className="u-font-bold u-text-xl">{siteName}</span>}
           </div>
           <Nav>
             <NavItem href="#packages">Packages</NavItem>
@@ -34,11 +34,14 @@ export function NavbarSection({ siteName, logo, ctaLabel, ctaUrl }: NavbarSectio
             <NavItem href="#testimonials">Testimonials</NavItem>
             <NavItem href="#faq">FAQ</NavItem>
           </Nav>
-          {ctaLabel && ctaUrl && (
-            <Button as="a" href={ctaUrl} variant="primary" size="sm">
-              {ctaLabel}
-            </Button>
-          )}
+          <div className="u-flex u-items-center u-gap-2">
+            {ctaLabel && ctaUrl && (
+              <Button as="a" href={ctaUrl} variant="primary" size="sm">
+                {ctaLabel}
+              </Button>
+            )}
+            <ColorModeToggle />
+          </div>
         </div>
       </Container>
     </Navbar>

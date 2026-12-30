@@ -13,7 +13,7 @@
 ```bash
 npx create-next-app@latest isp-landing-page \
   --typescript \
-  --tailwind \
+  --no-tailwind \
   --app \
   --src-dir \
   --import-alias "@/*"

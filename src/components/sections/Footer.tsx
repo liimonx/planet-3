@@ -19,15 +19,15 @@ export function FooterSection_({ copyright, links, socialLinks }: FooterProps) {
   return (
     <Footer>
       <Container>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-8">
-          <div className="flex flex-wrap gap-4">
+        <div className="u-flex u-flex-column u-flex-md-row u-items-center u-justify-between u-gap-4 u-py-8">
+          <div className="u-flex u-flex-wrap u-gap-4">
             {links.map((link) => (
               <FooterLink key={link.label} href={link.url}>
                 {link.label}
               </FooterLink>
             ))}
           </div>
-          <div className="flex gap-3">
+          <div className="u-flex u-gap-3">
             {socialLinks.map((s) => (
               <FooterSocialLink
                 key={s.platform}
@@ -37,7 +37,7 @@ export function FooterSection_({ copyright, links, socialLinks }: FooterProps) {
               />
             ))}
           </div>
-          <p className="text-sm text-gray-500">{copyright}</p>
+          <p className="u-text-sm u-text-tertiary-emphasis">{copyright}</p>
         </div>
       </Container>
     </Footer>

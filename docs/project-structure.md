@@ -42,7 +42,6 @@ isp-landing-page/
 ├── docs/                               # Project documentation
 ├── .env.local                          # Environment variables
 ├── next.config.ts
-├── tailwind.config.ts
 └── package.json
 ```
 

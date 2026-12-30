@@ -1,0 +1,4 @@
+// FAQ — rotate the chevron when the item is expanded.
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
