@@ -12,6 +12,12 @@ export const heroQuery = groq`
   }
 `
 
+export const coverageQuery = groq`
+  *[_type == "coverage"][0] {
+    title, description, image, imageAlt, captionTitle, captionText, areas, ctaLabel, ctaUrl
+  }
+`
+
 export const packagesQuery = groq`
   *[_type == "package"] | order(order asc) {
     name, price, speed, features, badge, isHighlighted, ctaLabel

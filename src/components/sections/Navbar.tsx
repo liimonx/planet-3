@@ -14,7 +14,7 @@ interface NavbarSectionProps {
 
 export function NavbarSection({ siteName, logo, ctaLabel, ctaUrl }: NavbarSectionProps) {
   return (
-    <Navbar position='fixed' glass>
+    <Navbar position='fixed' glass={{blurAmount: 4}}>
       <Container>
         <div className="u-flex u-items-center u-justify-between u-w-full">
           <div className="u-flex u-items-center u-gap-2">
@@ -30,6 +30,7 @@ export function NavbarSection({ siteName, logo, ctaLabel, ctaUrl }: NavbarSectio
           </div>
           <Nav>
             <NavItem href="#packages">Packages</NavItem>
+            <NavItem href="#coverage">Coverage</NavItem>
             <NavItem href="#features">Features</NavItem>
             <NavItem href="#testimonials">Testimonials</NavItem>
             <NavItem href="#faq">FAQ</NavItem>

@@ -2,6 +2,7 @@ import { sanityFetch } from '@/sanity/lib/client'
 import {
   siteSettingsQuery,
   heroQuery,
+  coverageQuery,
   packagesQuery,
   featuresQuery,
   testimonialsQuery,
@@ -11,21 +12,24 @@ import {
 import { NavbarSection } from '@/components/sections/Navbar'
 import { HeroSection } from '@/components/sections/Hero'
 import { PackagesSection } from '@/components/sections/Packages'
+import { CoverageSection } from '@/components/sections/Coverage'
 import { FeaturesSection } from '@/components/sections/Features'
 import { TestimonialsSection } from '@/components/sections/Testimonials'
 import { FaqSection } from '@/components/sections/Faq'
 import { FooterSection_ } from '@/components/sections/Footer'
 
 export default async function HomePage() {
-  const [siteSettings, hero, packages, features, testimonials, faq, footer] = await Promise.all([
-    sanityFetch(siteSettingsQuery),
-    sanityFetch(heroQuery),
-    sanityFetch(packagesQuery),
-    sanityFetch(featuresQuery),
-    sanityFetch(testimonialsQuery),
-    sanityFetch(faqQuery),
-    sanityFetch(footerQuery),
-  ])
+  const [siteSettings, hero, coverage, packages, features, testimonials, faq, footer] =
+    await Promise.all([
+      sanityFetch(siteSettingsQuery),
+      sanityFetch(heroQuery),
+      sanityFetch(coverageQuery),
+      sanityFetch(packagesQuery),
+      sanityFetch(featuresQuery),
+      sanityFetch(testimonialsQuery),
+      sanityFetch(faqQuery),
+      sanityFetch(footerQuery),
+    ])
 
   const siteCta = siteSettings as { ctaLabel?: string; ctaUrl?: string } | null
 
@@ -55,6 +59,10 @@ export default async function HomePage() {
           ctaUrl={siteCta?.ctaUrl}
         />
       )}
+      <CoverageSection
+        coverage={coverage as any}
+        ctaUrl={siteCta?.ctaUrl}
+      />
       {features && <FeaturesSection features={features as any} />}
       {testimonials && <TestimonialsSection testimonials={testimonials as any} />}
       {faq && <FaqSection items={faq as any} />}

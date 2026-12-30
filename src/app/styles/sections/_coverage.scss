@@ -1,0 +1,95 @@
+// Coverage — dark River band with a captioned image beside the coverage details.
+.coverage-section {
+  --coverage-accent: var(--atomix-primary-5, #ff6b62);
+}
+
+
+
+// Let the River visual and content participate directly in the section grid.
+
+
+.coverage-river .c-river__image-wrapper {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--atomix-border-radius-xl, 0.75rem);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.coverage-river .c-river__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverage-caption {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  padding-inline: 0.75rem;
+}
+
+
+.coverage-river .c-river__content {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 36rem;
+}
+
+.coverage-river .c-river__content-col--title,
+.coverage-river .c-river__content-col--text {
+  max-width: none;
+}
+
+
+.coverage-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coverage-areas__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.coverage-areas__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.125rem;
+}
+
+.coverage-areas__body {
+  min-width: 0;
+}
+
+.coverage-areas__title {
+  margin: 0;
+  font-family: var(--atomix-font-family-base, sans-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.coverage-areas__description {
+  margin: 0.125rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.coverage-river .c-river__actions {
+  margin-top: 2rem;
+}
+
+.coverage-cta {
+  border-radius: var(--atomix-border-radius-lg, 0.5rem);
+}
