@@ -1,0 +1,9 @@
+// VideoShowcase — constrain the player width and add rounded corners.
+.video-showcase {
+  &__player {
+    max-width: 1200px;
+    margin-inline: auto;
+    border-radius: var(--radius-lg, 0.75rem);
+    overflow: hidden;
+  }
+}

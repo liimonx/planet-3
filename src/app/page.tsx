@@ -8,6 +8,7 @@ import {
   testimonialsQuery,
   faqQuery,
   footerQuery,
+  videoShowcaseQuery,
 } from '@/sanity/lib/queries'
 import { NavbarSection } from '@/components/sections/Navbar'
 import { HeroSection } from '@/components/sections/Hero'
@@ -17,9 +18,10 @@ import { FeaturesSection } from '@/components/sections/Features'
 import { TestimonialsSection } from '@/components/sections/Testimonials'
 import { FaqSection } from '@/components/sections/Faq'
 import { FooterSection_ } from '@/components/sections/Footer'
+import { VideoShowcaseSection } from '@/components/sections/VideoShowcase'
 
 export default async function HomePage() {
-  const [siteSettings, hero, coverage, packages, features, testimonials, faq, footer] =
+  const [siteSettings, hero, coverage, packages, features, testimonials, faq, footer, videoShowcase] =
     await Promise.all([
       sanityFetch(siteSettingsQuery),
       sanityFetch(heroQuery),
@@ -29,6 +31,7 @@ export default async function HomePage() {
       sanityFetch(testimonialsQuery),
       sanityFetch(faqQuery),
       sanityFetch(footerQuery),
+      sanityFetch(videoShowcaseQuery),
     ])
 
   const siteCta = siteSettings as { ctaLabel?: string; ctaUrl?: string } | null
@@ -63,6 +66,7 @@ export default async function HomePage() {
         coverage={coverage as any}
         ctaUrl={siteCta?.ctaUrl}
       />
+      <VideoShowcaseSection data={videoShowcase as any} />
       {features && <FeaturesSection features={features as any} />}
       {testimonials && <TestimonialsSection testimonials={testimonials as any} />}
       {faq && <FaqSection items={faq as any} />}

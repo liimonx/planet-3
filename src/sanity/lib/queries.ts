@@ -47,3 +47,9 @@ export const footerQuery = groq`
     copyright, links, socialLinks
   }
 `
+
+export const videoShowcaseQuery = groq`
+  *[_type == "videoShowcase"][0] {
+    title, text, videoUrl, youtubeId, poster
+  }
+`
