@@ -1,31 +1,15 @@
-/**
- * Side Menu Component Additive Polish
- * =============================================================================
- *
- * Adds uppercase section header letter tracking, active state left indicator accents,
- * smooth chevron animations, and subtle separators between lists.
- *
- * @see https://atomix.design/docs/components/side-menu
- */
-
+// Side menu — uppercase section labels and a brand active indicator.
 @use "../01-settings/tokens" as tok;
-@use "../01-settings/side-menu" as sm;
 
-// =============================================================================
-// Enhanced Visual Overrides
-// =============================================================================
 .c-side-menu {
-  // ── Refined title — uppercase tracking for section labels ──
   &__title {
     letter-spacing: 0.07em;
     text-transform: uppercase;
     font-size: 0.625rem;
-    padding: 0 4px;
+    padding: 0 var(--atomix-spacing-1);
   }
 
-  // ── Link — left-accent indicator on active state ──
   &__link {
-    // Decorative left accent bar (active indicator)
     position: relative;
     overflow: hidden;
 
@@ -38,14 +22,16 @@
       width: 4px;
       height: 100%;
       background-color: var(--atomix-brand-text-emphasis);
-      transition: tok.$transition-duration tok.$easing;
+      transition:
+        transform tok.$transition-duration tok.$easing,
+        opacity tok.$transition-duration tok.$easing;
       opacity: 0;
     }
 
     &.is-active {
       font-weight: 600;
       opacity: 1;
-  
+
       &::before {
         transform: translateY(-50%) scaleY(1);
         opacity: 1;
@@ -53,16 +39,14 @@
     }
   }
 
-  // ── Toggler icon — smoother chevron spin ──
   &__toggler-icon {
     transition: transform tok.$transition-duration tok.$easing;
     color: var(--atomix-tertiary-text-emphasis);
   }
 
-  // ── Separator between sections ──
   &__list:not(:last-child) {
-    padding-bottom: 8px;
+    padding-bottom: var(--atomix-spacing-2);
     border-bottom: 1px solid var(--atomix-border-color);
-    margin-bottom: 12px;
+    margin-bottom: var(--atomix-spacing-3);
   }
 }

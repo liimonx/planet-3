@@ -1,122 +1,96 @@
-/**
- * Datepicker Component Additive Polish
- * =============================================================================
- *
- * Applies additional visual polish (calendar popup entry animation, weekday labels,
- * range caps, and modern day cell interactions) to the core Atomix Datepicker component.
- *
- * @see https://atomix.design/docs/components/datepicker
- */
+// Datepicker — compact calendar with rounded day cells and brand selection.
+@use "../01-settings/tokens" as tok;
 
-@use "../01-settings/datepicker" as dp;
-
-// =============================================================================
-// Additive Polish & Enhancements
-// =============================================================================
 .c-datepicker {
-  // Calendar popup — entrance animation + border
   &__calendar {
     border: 1px solid var(--atomix-border-color);
-    animation: datepicker-open 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: datepicker-open tok.$transition-duration-fast tok.$easing-out both;
   }
 
-  // Header — tighter border
   &__header {
-    padding-bottom: 8px;
-    margin-bottom: 4px;
+    padding-bottom: var(--atomix-spacing-2);
+    margin-bottom: var(--atomix-spacing-1);
     border-bottom-color: var(--atomix-border-color);
   }
 
-  // View-switch button — stronger weight for month/year label
   &__view-switch {
     font-weight: 700;
     letter-spacing: -0.01em;
-    border-radius: 0.5rem;
-    transition: background-color 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--atomix-border-radius-lg);
+    transition: background-color tok.$transition-duration-fast tok.$easing;
   }
 
-  // Nav buttons — tighter radius matching day cells
   &__nav-button {
-    border-radius: 0.5rem;
-    transition: background-color 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--atomix-border-radius-lg);
+    transition: background-color tok.$transition-duration-fast tok.$easing;
 
     &:focus-visible {
-      outline: 2px solid var(--atomix-primary);
-      outline-offset: 2px;
+      outline: var(--atomix-focus-ring-width) solid var(--atomix-primary);
+      outline-offset: var(--atomix-focus-ring-offset);
     }
   }
 
-  // Weekday labels — uppercase tracking
   &__weekday {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--atomix-tertiary-text-emphasis);
   }
 
-  // Day cell — smooth transitions
   &__day {
     transition:
-      background-color 0.14s cubic-bezier(0.4, 0, 0.2, 1),
-      color 0.14s cubic-bezier(0.4, 0, 0.2, 1),
-      transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+      background-color tok.$transition-duration-fast tok.$easing,
+      color tok.$transition-duration-fast tok.$easing,
+      transform tok.$transition-duration-fast tok.$easing;
     font-weight: 450;
 
     &:hover:not(&--disabled):not(&--selected):not(&--in-range) {
       transform: scale(1.08);
     }
 
-    // Today dot — brand colour
     &--today {
       font-weight: 700;
     }
 
-    // Selected — glow ring
     &--selected {
-      box-shadow: 0 2px 8px -1px rgba(var(--atomix-primary-rgb), 0.45);
+      box-shadow: 0 2px 8px -1px color-mix(in srgb, var(--atomix-primary) 45%, transparent);
       font-weight: 700;
     }
 
-    // Range fill — soft brand tint
     &--in-range {
       border-radius: 0;
     }
 
-    // Range start cap
     &--start-range {
       border-top-right-radius: 0 !important;
       border-bottom-right-radius: 0 !important;
     }
 
-    // Range end cap
     &--end-range {
       border-top-left-radius: 0 !important;
       border-bottom-left-radius: 0 !important;
     }
   }
 
-  // Month/Year grid items — consistent with day cells
   &__month,
   &__year {
-    border-radius: 0.625rem;
-    transition: background-color 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--atomix-border-radius-lg);
+    transition: background-color tok.$transition-duration-fast tok.$easing;
 
     &--selected {
       font-weight: 700;
-      box-shadow: 0 2px 8px -1px rgba(var(--atomix-primary-rgb), 0.4);
+      box-shadow: 0 2px 8px -1px color-mix(in srgb, var(--atomix-primary) 40%, transparent);
     }
   }
 
-  // Footer — clear separator
   &__footer {
     border-top-color: var(--atomix-border-color);
-    margin-top: 8px;
-    padding-top: 10px;
+    margin-top: var(--atomix-spacing-2);
+    padding-top: var(--atomix-spacing-3);
   }
 
-  // Input trigger — icon pointer
   &__calendar-icon {
     font-size: 1rem;
-    transition: color 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: color tok.$transition-duration-fast tok.$easing;
   }
 }
 
@@ -128,5 +102,11 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-datepicker__calendar {
+    animation: none;
   }
 }

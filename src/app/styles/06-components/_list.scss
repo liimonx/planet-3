@@ -1,10 +1,21 @@
-/**
- * List Component Variable Overrides
- * =============================================================================
- * 
- * Standard list styling for Atomix documentation.
- * 
- * @see https://atomix.design/docs/components/list
- */
+// Lists — used for the plan feature checklists inside package cards.
+.c-list {
+  --atomix-list-color: var(--atomix-secondary-text-emphasis);
+  --atomix-list-font-size: 0.875rem;
+  --atomix-list-font-weight: 500;
+  --atomix-list-item-gap: var(--atomix-spacing-2);
+  --atomix-list-padding-left: 0.9375rem;
+  --atomix-list-item-dash-width: 0.375rem;
+  --atomix-list-item-dash-height: 2px;
 
-@use "../../../../node_modules/@shohojdhara/atomix/src/styles/01-settings/settings.list";
+  &__item {
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  &--dash .c-list__item::before {
+    border-radius: 999px;
+    background-color: var(--atomix-brand-text-emphasis);
+    opacity: 0.75;
+  }
+}

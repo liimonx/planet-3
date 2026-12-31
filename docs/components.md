@@ -87,7 +87,7 @@ Atomix components used: `Card`, `Icon`, `Grid`
 
 ### `Testimonials`
 
-Customer review cards in a responsive grid or carousel.
+Editorial review wall with an aggregate rating summary, a brand spotlight quote, tone-coded review cards, and a wide closing review tied to each customer's package.
 
 Props:
 ```ts
@@ -101,7 +101,7 @@ Props:
 }
 ```
 
-Atomix components used: `Card`, `Avatar`, `Rating`
+Atomix components used: `Block`, `SectionIntro`, `Card`, `Avatar`, `AvatarGroup`, `Badge`, `Rating`, `Icon`
 
 ---
 

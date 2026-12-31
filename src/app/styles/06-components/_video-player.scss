@@ -1,0 +1,37 @@
+// Video showcase player — crisp rounded media frame with a gold progress accent.
+.c-video-player {
+  --atomix--video-player-border-radius: var(--atomix-border-radius-xl);
+
+  border: 1px solid var(--atomix-border-color);
+  box-shadow: var(--atomix-box-shadow-lg);
+
+  &__controls {
+    background: linear-gradient(transparent, rgba(8, 8, 10, 0.88));
+  }
+
+  &__control-button {
+    color: #fff;
+    border-radius: var(--atomix-border-radius-pill);
+
+    &:hover:not(:disabled) {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--atomix-secondary);
+      outline-offset: 2px;
+    }
+  }
+
+  &__progress-bar,
+  &__progress-buffered,
+  &__progress-played {
+    border-radius: var(--atomix-border-radius-pill);
+  }
+
+  &__progress-played,
+  &__progress-thumb {
+    background: var(--atomix-secondary);
+  }
+}

@@ -1,38 +1,21 @@
-/**
- * Dropdown Component Additive Polish
- * =============================================================================
- *
- * Applies additional visual polish (scale entrance animations, item hover link transitions,
- * uppercase tracking on headers, and divider opacity refinements) to the core
- * Atomix Dropdown component.
- *
- * @see https://atomix.design/docs/components/dropdown
- */
-
+// Dropdown — soft panel entrance, rounded link rows and compact headers.
 @use "../01-settings/tokens" as tok;
-@use "../01-settings/dropdown" as dd;
 
-// =============================================================================
-// Additive Polish
-// =============================================================================
 .c-dropdown {
-  // Menu surface — entry animation
   &__menu {
     transform-origin: top center;
     animation: dropdown-in tok.$transition-duration-fast tok.$easing-out both;
   }
 
-  // Individual link item
   &__link,
   &__item {
-    border-radius: tok.$border-radius-lg;
+    border-radius: var(--atomix-border-radius-lg);
     transition:
       background-color tok.$transition-duration tok.$easing,
       color tok.$transition-duration tok.$easing;
     font-weight: 450;
   }
 
-  // Header label — uppercase section label treatment
   &__header {
     font-size: 0.6875rem;
     font-weight: 700;
@@ -40,7 +23,6 @@
     text-transform: uppercase;
   }
 
-  // Divider — refined opacity
   &__divider {
     opacity: 0.5;
   }
@@ -57,13 +39,8 @@
   }
 }
 
-@keyframes dropdown-open {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+@media (prefers-reduced-motion: reduce) {
+  .c-dropdown__menu {
+    animation: none;
   }
 }

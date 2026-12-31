@@ -1,34 +1,44 @@
-.pantry-hero {
-  --atomix-hero-title-color: var(--atomix-light-text-emphasis);
-  --atomix-hero-subtitle-color: var(--atomix-light-text-emphasis);
-  --atomix-hero-text-color: var(--atomix-light-text-emphasis);
-  --atomix-hero-bg: var(--atomix-primary-9);
+// Landing hero — cinematic image treatment with editorial serif typography.
+.c-hero {
 
-  .c-hero__container {
-    padding-inline-start: clamp(var(--atomix-spacing-4), 4vw, 3rem);
+
+  isolation: isolate;
+
+  &--full-vh {
+    min-height: 100svh;
   }
 
-  .c-hero__subtitle {
-    max-width: 44ch;
-    line-height: 1.5;
+  
+  .c-hero__content {
+    max-width: var(--atomix-hero-content-width, 40rem);
+  }
+
+
+  .c-hero__title {
+    font-family: var(--atomix-headings-font-family);
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .c-hero__text {
+    max-width: 36rem;
+    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+    line-height: 1.65;
     text-wrap: pretty;
   }
 
-  .c-hero__title {
-    font-size: min(clamp(2.25rem, 5vw, 4rem), var(--atomix-hero-title-font-size));
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-    text-wrap: balance;
-  }
-
-  .c-hero__actions {
-    flex-wrap: wrap;
-  }
 
   @media (width < 62rem) {
     .c-hero__bg-image {
-      object-position: 70% center;
-      filter: brightness(0.45);
+      object-position: 72% center;
+    }
+
+    .c-hero__overlay {
+      background: linear-gradient(180deg, rgba(13, 4, 5, 0.72) 0%, rgba(13, 4, 5, 0.86) 100%);
     }
   }
 }

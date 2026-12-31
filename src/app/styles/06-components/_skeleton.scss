@@ -1,33 +1,16 @@
-/**
- * Skeleton Component Additive Polish
- * =============================================================================
- *
- * Adds refined border-radius properties to distinct skeleton layout shapes
- * (text lines, circles, cards, and rounded containers).
- *
- * @see https://atomix.design/docs/components/skeleton
- */
-
-@use "../01-settings/skeleton" as sk;
-
-// =============================================================================
-// Additive Polish
-// =============================================================================
+// Skeleton — radii aligned to the shared border-radius scale.
 .c-skeleton {
-  border-radius: 0.375rem;
+  border-radius: var(--atomix-border-radius);
 
-  // Text line variant — rounded ends
   &--text {
-    border-radius: 9999px;
+    border-radius: var(--atomix-border-radius-pill);
   }
 
-  // Circle variant (avatars, icons)
   &--circle {
     border-radius: 50%;
   }
 
-  // Rounded rect (cards, images)
   &--rounded {
-    border-radius: 0.75rem;
+    border-radius: var(--atomix-border-radius-xl);
   }
 }

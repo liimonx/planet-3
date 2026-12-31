@@ -1,22 +1,7 @@
-/**
- * Tooltip Component Additive Polish
- * =============================================================================
- *
- * Applies additional visual polish (backdrop filter blur effects for a premium glass feel,
- * tracking adjustments, line-height normalization, and entrance scale transitions)
- * to the core Atomix Tooltip component.
- *
- * @see https://atomix.design/docs/components/tooltip
- */
-
+// Tooltip — frosted dark pill with a quick scale entrance.
 @use "../01-settings/tokens" as tok;
-@use "../01-settings/tooltip" as tt;
 
-// =============================================================================
-// Additive Polish
-// =============================================================================
 .c-tooltip {
-  // Surface — blur backdrop for glass feel
   &__content {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -25,7 +10,6 @@
     white-space: nowrap;
   }
 
-  // Entrance animation
   &.is-visible &__content,
   &[data-show] &__content {
     animation: tooltip-in tok.$transition-duration-fast tok.$easing-out both;
@@ -40,5 +24,11 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-tooltip__content {
+    animation: none;
   }
 }

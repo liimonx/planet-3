@@ -1,4 +1,362 @@
-// FAQ — rotate the chevron when the item is expanded.
-.faq-item[open] .faq-chevron {
-  transform: rotate(180deg);
+// FAQ — editorial split layout with numbered accordions and a warm support card.
+.faq-section {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        42% 38% at 88% 4%,
+        color-mix(in srgb, var(--atomix-primary) 20%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        36% 34% at 6% 94%,
+        color-mix(in srgb, var(--atomix-secondary) 20%, transparent),
+        transparent 72%
+      );
+    pointer-events: none;
+    content: '';
+  }
+
+  > .o-container {
+    position: relative;
+  }
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-areas:
+    'intro list'
+    'support list';
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: 2rem 4rem;
+  align-items: start;
+}
+
+.faq-intro {
+  grid-area: intro;
+
+  .c-sectionintro {
+    --atomix-sectionintro-width: 100%;
+    --atomix-sectionintro-title-font-size: clamp(1.9rem, 1.45rem + 1.5vw, 2.65rem);
+  }
+
+  .c-sectionintro__text {
+    max-width: 30rem;
+  }
+}
+
+.faq-list {
+  grid-area: list;
+  min-width: 0;
+}
+
+// ── Accordion items ─────────────────────────────────────────────────────────
+.c-accordion.faq-accordion {
+  --faq-gutter: 1.35rem;
+  --faq-index-size: 2.1rem;
+  --faq-index-gap: 0.9rem;
+
+  --atomix-accordion-border-width: 1px;
+  --atomix-accordion-border-color: var(--atomix-primary-border-subtle);
+  --atomix-accordion-border-radius: 1.125rem;
+  --atomix-accordion-header-padding-x: var(--faq-gutter);
+  --atomix-accordion-header-padding-y: 1.15rem;
+  --atomix-accordion-body-padding-x: var(--faq-gutter);
+  --atomix-accordion-body-padding-y: 0;
+  --atomix-accordion-header-bg: transparent;
+  --atomix-accordion-header-bg-hover: transparent;
+  --atomix-accordion-body-bg: transparent;
+  --atomix-accordion-header-color: var(--atomix-body-color);
+  --atomix-accordion-body-color: var(--atomix-secondary-text-emphasis);
+  --atomix-accordion-icon-color: var(--atomix-secondary-text-emphasis);
+  --atomix-accordion-icon-transform: 45deg;
+  --atomix-accordion-header-font-size: 1rem;
+  --atomix-accordion-header-font-weight: 600;
+  --atomix-accordion-header-inner-gap: 1rem;
+
+  position: relative;
+  background: var(--atomix-primary-bg-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    background-color 0.24s ease;
+
+  .c-accordion__header {
+    line-height: 1.4;
+    text-align: start;
+    border-radius: inherit;
+  }
+
+  .c-accordion__title {
+    min-width: 0;
+  }
+
+  .c-accordion__icon {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    color: var(--atomix-secondary-text-emphasis);
+    background: var(--atomix-secondary-bg-subtle);
+    border: 1px solid var(--atomix-primary-border-subtle);
+    border-radius: 50%;
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      color 0.22s ease;
+
+    .c-icon {
+      display: inline-flex;
+    }
+  }
+
+  .c-accordion__body {
+    padding: 0;
+  }
+
+  &:hover:not(.is-open) {
+    border-color: color-mix(in srgb, var(--atomix-brand) 26%, var(--atomix-primary-border-subtle));
+    box-shadow: 0 12px 26px -22px
+      color-mix(in srgb, var(--atomix-brand) 50%, rgba(15, 23, 42, 0.35));
+
+    .c-accordion__icon {
+      color: var(--atomix-brand-text-emphasis);
+      background: var(--atomix-brand-bg-subtle);
+      border-color: var(--atomix-brand-border-subtle);
+    }
+  }
+
+  &.is-open {
+    --atomix-accordion-border-color: color-mix(
+      in srgb,
+      var(--atomix-brand) 36%,
+      var(--atomix-primary-border-subtle)
+    );
+    --atomix-accordion-header-color: var(--atomix-body-color);
+
+    background:
+      linear-gradient(
+        150deg,
+        color-mix(in srgb, var(--atomix-brand) 6%, transparent) 0%,
+        transparent 55%
+      ),
+      var(--atomix-primary-bg-subtle);
+    box-shadow: 0 24px 48px -30px
+      color-mix(in srgb, var(--atomix-brand) 55%, rgba(15, 23, 42, 0.4));
+
+    .faq-accordion__index {
+      background: linear-gradient(
+        140deg,
+        var(--atomix-brand),
+        color-mix(in srgb, var(--atomix-brand) 72%, #000)
+      );
+      border-color: transparent;
+      box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--atomix-brand) 75%, transparent);
+    }
+
+    .c-accordion__icon {
+      background: var(--atomix-brand);
+      border-color: transparent;
+      box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--atomix-brand) 75%, transparent);
+    }
+  }
+}
+
+.faq-accordion__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--faq-index-gap);
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+}
+
+.faq-accordion__index {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--faq-index-size);
+  height: var(--faq-index-size);
+  padding-inline: 0.4rem;
+  font-family: var(--atomix-font-family-base, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--atomix-brand-text-emphasis);
+  background: var(--atomix-brand-bg-subtle);
+  border: 1px solid var(--atomix-brand-border-subtle);
+  border-radius: 0.7rem;
+  transition:
+    color 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.faq-accordion__question {
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.faq-accordion__answer {
+  max-width: 44rem;
+  margin: 0;
+  padding: 0 var(--faq-gutter) 1.35rem
+    calc(var(--faq-gutter) + var(--faq-index-size) + var(--faq-index-gap));
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--atomix-secondary-text-emphasis);
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+// ── Support card ────────────────────────────────────────────────────────────
+.c-card.faq-support {
+  --atomix-card-spacer-y: 1.6rem;
+  --atomix-card-spacer-x: 1.6rem;
+  --atomix-card-border-radius: 1.4rem;
+  --atomix-card-border-color: rgba(255, 255, 255, 0.12);
+  --atomix-card-bg: transparent;
+
+  grid-area: support;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 110% at 100% 0%, rgba(255, 255, 255, 0.18), transparent 52%),
+    radial-gradient(90% 80% at 0% 100%, rgba(248, 192, 36, 0.24), transparent 60%),
+    linear-gradient(140deg, var(--atomix-primary-7, #bd0000) 0%, var(--atomix-primary-6, #dc0000) 55%, #8f0b0b 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 60px -34px rgba(154, 0, 0, 0.7);
+
+  &::before {
+    position: absolute;
+    top: -4.5rem;
+    right: -3.5rem;
+    z-index: -1;
+    width: 12rem;
+    height: 12rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.5rem rgba(255, 255, 255, 0.05),
+      0 0 0 3rem rgba(255, 255, 255, 0.035);
+    pointer-events: none;
+    content: '';
+  }
+
+  .c-card__body {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.faq-support__icon {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.faq-support__eyebrow {
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.13em;
+  color: var(--atomix-secondary-3, #ffe799);
+}
+
+.faq-support__title {
+  font-family: var(--atomix-headings-font-family, Georgia, serif);
+  font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.faq-support__text {
+  margin: 0;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.faq-support__perks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-support__perk {
+  color: rgba(255, 255, 255, 0.92);
+
+  .c-icon {
+    flex-shrink: 0;
+    color: var(--atomix-secondary-4, #ffd45c);
+  }
+}
+
+.c-card.faq-support .faq-support__cta.c-btn {
+  min-height: 2.9rem;
+  font-weight: 700;
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.55);
+}
+
+// ── Responsive ──────────────────────────────────────────────────────────────
+@media (max-width: 991.98px) {
+  .faq-layout {
+    grid-template-areas:
+      'intro'
+      'list'
+      'support';
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .faq-intro .c-sectionintro__text {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .c-accordion.faq-accordion {
+    --faq-gutter: 1rem;
+    --faq-index-size: 1.85rem;
+    --faq-index-gap: 0.75rem;
+    --atomix-accordion-header-padding-y: 1rem;
+    --atomix-accordion-border-radius: 1rem;
+
+    --atomix-accordion-header-font-size: 0.95rem;
+
+    .c-accordion__icon {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  .faq-accordion__answer {
+    font-size: 0.9rem;
+  }
+
+  .c-card.faq-support {
+    --atomix-card-spacer-y: 1.35rem;
+    --atomix-card-spacer-x: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-accordion.faq-accordion,
+  .c-accordion.faq-accordion .c-accordion__icon,
+  .faq-accordion__index {
+    transition: none;
+  }
 }

@@ -1,55 +1,36 @@
-/**
- * Toggle Component Additive Polish
- * =============================================================================
- *
- * Applies additional visual polish (spring transitions on track and handle, focus outlines,
- * brand glow effects, custom label typography, and disabled state opacities) to the
- * core Atomix Toggle component.
- *
- * @see https://atomix.design/docs/components/toggle
- */
-
+// Toggle — snappy track/handle motion and brand focus ring.
 @use "../01-settings/tokens" as tok;
-@use "../01-settings/toggle" as tg;
 
-// =============================================================================
-// Additive Polish
-// =============================================================================
 .c-toggle {
   align-items: center;
 
-  // Track — spring transition
   &__track,
   &__switch {
     transition:
-      background-color 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-      box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      background-color tok.$transition-duration tok.$easing,
+      box-shadow tok.$transition-duration tok.$easing;
   }
 
-  // Handle — spring slide
   &__handle,
   &__thumb {
-    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-    box-shadow: tok.$box-shadow-xs;
+    transition: transform tok.$transition-duration tok.$easing;
+    box-shadow: var(--atomix-box-shadow-xs);
   }
 
-  // Focus ring on track
   &__track:focus-visible,
   &__switch:focus-visible {
-    outline: 2px solid var(--atomix-primary);
-    outline-offset: 2px;
+    outline: var(--atomix-focus-ring-width) solid var(--atomix-primary);
+    outline-offset: var(--atomix-focus-ring-offset);
   }
 
-  // On state — glow shadow
   &.is-on &__track,
   &.is-checked &__switch,
   input:checked + &__track {
     box-shadow:
-      tok.$box-shadow-inset,
-      0 0 0 3px rgba(var(--atomix-primary-rgb), 0.18);
+      var(--atomix-box-shadow-inset),
+      tok.$input-focus-ring;
   }
 
-  // Label typography
   &__label {
     font-weight: 450;
     line-height: 1.4;
@@ -57,11 +38,19 @@
     user-select: none;
   }
 
-  // Disabled
   &.is-disabled,
   &:has(input:disabled) {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-toggle__track,
+  .c-toggle__switch,
+  .c-toggle__handle,
+  .c-toggle__thumb {
+    transition: none;
   }
 }

@@ -108,18 +108,20 @@ $light-text: $gray-1 !default;
 $dark-text: $gray-9 !default;
 
 // Text colors dark emphasis
-$primary-text-dark: $white !default;
-$secondary-text-dark: $gray-3 !default;
-$tertiary-text-dark: $gray-5 !default;
-$disabled-text-dark: $gray-6 !default;
-$invert-text-dark: $gray-10 !default;
-$brand-text-dark: $primary-2 !default;
-$error-text-dark: $red-4 !default;
-$success-text-dark: $green-4 !default;
-$warning-text-dark: $yellow-4 !default;
-$info-text-dark: $blue-4 !default;
-$light-text-dark: $gray-1 !default;
-$dark-text-dark: $gray-8 !default;
+// Contrast-locked: each value keeps the same WCAG ratio against $primary-bg-dark
+// (#0a0d11) as its light counterpart has against $primary-bg (#ffffff).
+$primary-text-dark: #eaebee !default; // 16.33:1 (light: 16.37:1)
+$secondary-text-dark: #9ea6af !default; // 7.91:1 (light: 7.91:1)
+$tertiary-text-dark: #757e89 !default; // 4.73:1 (light: 4.74:1)
+$disabled-text-dark: #4c5460 !default; // 2.54:1 (light: 2.55:1)
+$invert-text-dark: #0e1217 !default; // mirrored against $invert-bg-dark
+$brand-text-dark: #ec4842 !default; // 5.17:1 (light: 5.19:1)
+$error-text-dark: #fc655d !default; // 6.64:1 (light: 6.64:1)
+$success-text-dark: #62bc36 !default; // 8.13:1 (light: 8.13:1)
+$warning-text-dark: #cd8b00 !default; // 6.76:1 (light: 6.75:1)
+$info-text-dark: #c1d3ff !default; // 13.01:1 (light: 13.02:1)
+$light-text-dark: $gray-1 !default; // absolute light foreground
+$dark-text-dark: $gray-9 !default; // absolute dark foreground
 
 // Background colors subtle
 $primary-bg: $white !default;
@@ -135,17 +137,18 @@ $light-bg: $gray-2 !default;
 $dark-bg: $gray-9 !default;
 
 // Background colors dark subtle
-$primary-bg-dark: $gray-11 !default;
-$secondary-bg-dark: $gray-8 !default;
-$tertiary-bg-dark: $gray-7 !default;
-$invert-bg-dark: $white !default;
-$brand-bg-dark: $primary-9 !default;
-$error-bg-dark: $red-10 !default;
-$success-bg-dark: $green-9 !default;
-$warning-bg-dark: $yellow-10 !default;
-$info-bg-dark: $blue-10 !default;
-$light-bg-dark: $gray-2 !default;
-$dark-bg-dark: $gray-9 !default;
+// Same elevation ratio against #0a0d11 as the light surface has against #ffffff.
+$primary-bg-dark: $gray-11 !default; // base surface (1.00:1)
+$secondary-bg-dark: #14181e !default; // 1.09:1 (light: 1.09:1)
+$tertiary-bg-dark: #1c2129 !default; // 1.20:1 (light: 1.21:1)
+$invert-bg-dark: #f6f7f8 !default; // 18.15:1 (light: 18.15:1)
+$brand-bg-dark: #3a0000 !default; // 1.09:1 (light: 1.09:1)
+$error-bg-dark: #3a0000 !default; // 1.09:1 (light: 1.09:1)
+$success-bg-dark: #051900 !default; // 1.06:1 (light: 1.06:1)
+$warning-bg-dark: #1c1000 !default; // 1.04:1 (light: 1.04:1)
+$info-bg-dark: #02173c !default; // 1.10:1 (light: 1.10:1)
+$light-bg-dark: $gray-2 !default; // absolute light surface
+$dark-bg-dark: $gray-9 !default; // absolute dark surface
 
 // Border color
 $primary-border: $gray-3 !default;
@@ -159,15 +162,16 @@ $light-border: $gray-2 !default;
 $dark-border: $gray-9 !default;
 
 // Border color dark
-$primary-border-dark: $gray-7 !default;
-$secondary-border-dark: $gray-1 !default;
-$brand-border-dark: $primary-5 !default;
-$error-border-dark: $red-5 !default;
-$success-border-dark: $green-5 !default;
-$warning-border-dark: $yellow-5 !default;
-$info-border-dark: $blue-5 !default;
-$light-border-dark: $gray-2 !default;
-$dark-border-dark: $gray-8 !default;
+// Contrast-locked to each light border against #ffffff.
+$primary-border-dark: #1c2129 !default; // 1.20:1 (light: 1.21:1)
+$secondary-border-dark: #eaebee !default; // 16.33:1 (light: 16.37:1)
+$brand-border-dark: #ec4842 !default; // 5.17:1 (light: 5.19:1)
+$error-border-dark: #ec433d !default; // 5.04:1 (light: 5.04:1)
+$success-border-dark: #358e11 !default; // 4.66:1 (light: 4.65:1)
+$warning-border-dark: #614000 !default; // 2.08:1 (light: 2.08:1)
+$info-border-dark: #8aadf8 !default; // 8.73:1 (light: 8.75:1)
+$light-border-dark: $gray-2 !default; // absolute light border
+$dark-border-dark: $gray-8 !default; // absolute dark border
 
 // theme colors
 $primary: $primary-6 !default;
@@ -180,14 +184,15 @@ $warning: $yellow-6 !default;
 $error: $red-7 !default;
 
 // Theme colors Dark
+// Brand fills stay identical across modes so components keep their hue.
 $primary-dark: $primary-6 !default;
-$secondary-dark: $gray-8 !default;
+$secondary-dark: $secondary-4 !default;
 $light-dark: $gray-1 !default;
 $dark-dark: $gray-9 !default;
 $success-dark: $green-6 !default;
 $info-dark: $blue-6 !default;
 $warning-dark: $yellow-6 !default;
-$error-dark: $red-6 !default;
+$error-dark: $red-7 !default;
 
 // Theme hover background
 $primary-hover: $primary-7 !default;
@@ -201,7 +206,7 @@ $error-hover: $red-8 !default;
 
 // Theme hover background for dark theme
 $primary-hover-dark: $primary-7 !default;
-$secondary-hover-dark: $gray-7 !default;
+$secondary-hover-dark: $secondary-5 !default;
 $light-hover-dark: $gray-6 !default;
 $dark-hover-dark: $gray-8 !default;
 $info-hover-dark: $blue-5 !default;
@@ -214,7 +219,7 @@ $color-contrast-dark: $black !default;
 $color-contrast-light: $white !default;
 
 $body-color: $primary-text !default;
-$body-bg: $gray-1 !default;
+$body-bg: $white !default;
 $headings-color: $primary-text !default;
 $link-color: $primary !default;
 $link-decoration: none !default;
@@ -233,20 +238,21 @@ $body-color-dark: $primary-text-dark !default;
 $body-bg-dark: $primary-bg-dark !default;
 
 // Dark mode colors
-$headings-color-dark: $gray-2 !default;
-$link-color-dark: $primary-3 !default;
+// Each value is contrast-locked to its light counterpart above.
+$headings-color-dark: $primary-text-dark !default;
+$link-color-dark: $brand-text-dark !default;
 $link-hover-color-dark: color.adjust($link-color-dark, $lightness: 15%) !default;
-$code-color-dark: $red-4 !default;
+$code-color-dark: #ec433d !default; // 5.04:1 (light: 5.04:1)
 $border-color-translucent-dark: rgba($white, 0.1) !default;
 
 // Form validation dark mode colors
-$form-valid-color-dark: $green-4 !default;
-$form-valid-border-color-dark: $green-4 !default;
-$form-invalid-color-dark: $red-4 !default;
-$form-invalid-border-color-dark: $red-4 !default;
+$form-valid-color-dark: #358e11 !default; // 4.66:1 (light: 4.65:1)
+$form-valid-border-color-dark: #358e11 !default; // 4.66:1 (light: 4.65:1)
+$form-invalid-color-dark: #ec433d !default; // 5.04:1 (light: 5.04:1)
+$form-invalid-border-color-dark: #ec433d !default; // 5.04:1 (light: 5.04:1)
 
 $focus-border-color: $primary-5 !default;
-$focus-border-color-dark: $primary-4 !default;
+$focus-border-color-dark: #b70000 !default; // 2.79:1 (light: 2.79:1)
 
 $component-active-color: $white !default;
 $component-active-bg: $primary !default;

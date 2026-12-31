@@ -1,50 +1,132 @@
-.store-nav {
-  width: 100vw;
-  --atomix-navbar-box-shadow: var(--atomix-box-shadow-xs);
+// Landing navbar — glass rail aligned with the page container.
+.c-navbar {
+  width: 100%;
+  box-shadow: var(--atomix-navbar-box-shadow);
 
-  .c-navbar__brand {
-    letter-spacing: -0.02em;
+  // The section composes its own Container inside the collapse region, so
+  // strip the nested container rails and let `.c-navbar__container` own them.
+  > .c-navbar__container > .c-navbar__collapse > .o-container {
+    max-width: none;
+    padding-inline: 0;
+    margin-inline: 0;
   }
 
-  .c-navbar__toggler:hover {
+  &__container {
+    min-height: 3rem;
+  }
+
+  &__brand img,
+  &__collapse img {
+    display: block;
+  }
+
+  &__collapse > .o-container > div {
+    min-height: 3rem;
+    gap: var(--atomix-spacing-2);
+  }
+
+  &__toggler:hover {
     background-color: var(--atomix-brand-bg-subtle);
   }
-}
 
-.store-actions {
-  margin-inline-start: auto;
-}
-
-// Match Atomix’s desktop display overrides until all five links fit.
-@media (768px <= width < 68rem) {
-  .store-nav.c-navbar--collapsible .c-navbar__toggler {
-    display: flex !important;
-    margin-inline-start: auto;
-  }
-
-  .store-nav.c-navbar--collapsible .c-navbar__collapse {
-    display: none !important;
-    width: 100%;
-  }
-
-  .store-nav.c-navbar--collapsible .c-navbar__collapse.is-expanded {
-    display: block !important;
-    padding-top: var(--atomix-navbar-collapse-padding-top);
-  }
-
-  .store-nav .c-nav {
-    flex-direction: column;
-    align-items: flex-start;
+  &--glass {
+    border-bottom-color: color-mix(in srgb, var(--atomix-border-color) 78%, transparent);
   }
 }
 
+// AtomixGlass injects an extra wrapper around the glass navbar. Keep the glass
+// rail edge-to-edge instead of inheriting the rounded floating-panel radius.
+.c-atomix-glass:has(> .c-navbar--glass) {
+  --atomix-glass-radius: 0;
+  border-radius: 0;
+}
+
+// The desktop nav needs ~68rem for five links, brand and actions. Below that,
+// keep the brand beside the toggler and collapse only the menu + actions.
 @media (width < 68rem) {
-  .store-nav .store-actions {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  .c-navbar.c-navbar--collapsible {
+    .c-navbar__container {
+      flex-wrap: nowrap;
+      align-items: center;
 
-  .store-actions .c-nav--end {
-    margin-inline-start: 0;
+      // Keep the toggler pinned to the top when the menu panel opens.
+      &:has(> .c-navbar__collapse.is-expanded) {
+        align-items: flex-start;
+      }
+    }
+
+    .c-navbar__toggler {
+      display: flex !important;
+      order: 2;
+      flex-shrink: 0;
+      margin-inline-start: 0;
+    }
+
+    .c-navbar__collapse {
+      display: flex !important;
+      order: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
+      padding-top: 0;
+
+      > .o-container {
+        width: 100%;
+      }
+
+      > .o-container > div {
+        min-height: 0;
+        flex-wrap: nowrap;
+      }
+    }
+
+    .c-navbar__collapse:not(.is-expanded) {
+      > .o-container > div > .c-nav,
+      > .o-container > div > :last-child {
+        display: none;
+      }
+    }
+
+    .c-navbar__collapse.is-expanded > .o-container > div {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--atomix-spacing-3);
+
+      > :first-child {
+        min-height: 2.5rem;
+      }
+
+      .c-nav {
+        order: 2;
+        flex: 1 0 100%;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin-top: var(--atomix-spacing-3);
+        padding-top: var(--atomix-spacing-3);
+        border-top: 1px solid var(--atomix-primary-border-subtle);
+      }
+
+      .c-nav__item {
+        width: 100%;
+        margin-left: 0;
+
+        & + .c-nav__item {
+          margin-top: var(--atomix-spacing-1);
+        }
+      }
+
+      .c-nav__link {
+        display: flex;
+        width: 100%;
+      }
+
+      > :last-child {
+        order: 3;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
   }
 }

@@ -1,0 +1,49 @@
+// Editorial section headers shared by the landing page sections.
+.c-sectionintro {
+  --atomix-sectionintro-width: 48rem;
+  --atomix-sectionintro-title-font-size: clamp(1.875rem, 1.35rem + 1.9vw, 2.6rem);
+  --atomix-sectionintro-text-font-size: 1rem;
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--atomix-brand-text-emphasis);
+
+    &::before {
+      content: "";
+      width: 1.5rem;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--atomix-primary), var(--atomix-secondary-5));
+    }
+  }
+
+  &__title {
+    font-family: var(--atomix-headings-font-family);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  &__text {
+    max-width: 40rem;
+    margin-top: 0.875rem;
+    color: var(--atomix-secondary-text-emphasis);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  &--center &__label {
+    justify-content: center;
+  }
+
+  &--right &__label {
+    justify-content: flex-end;
+  }
+}

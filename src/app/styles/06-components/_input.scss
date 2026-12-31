@@ -1,3 +1,4 @@
+// Form inputs inherit the 0.75rem control radius from 01-settings.
 .c-input:not(.c-input--sm, .c-input--lg) {
   --atomix-input-font-size: var(--atomix-body-font-size);
   min-height: 2.75rem;

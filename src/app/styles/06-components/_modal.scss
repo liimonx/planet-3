@@ -1,63 +1,44 @@
-/**
- * Modal Component Additive Polish
- * =============================================================================
- *
- * Extends the core Atomix modal component with border-separations for header and footer regions,
- * strong typography hierarchy, and a slide-in scale entrance animation.
- *
- * @see https://atomix.design/docs/components/modal
- */
-
+// Modal — editorial header, scrollable body and a gentle scale-in entrance.
 @use "../01-settings/tokens" as tok;
-@use "../01-settings/modal" as m;
 
-// =============================================================================
-// Additive Polish
-// =============================================================================
 .c-modal {
-  // Header — clear border between header and body
   &__header {
     border-bottom: 1px solid var(--atomix-border-color);
-    padding-bottom: 0.75rem;
+    padding-bottom: var(--atomix-spacing-3);
   }
 
-  // Body — scroll long forms without clipping fields
   &__body {
     max-height: min(28rem, calc(100vh - 14rem));
     overflow-y: auto;
-    padding-right: 0.125rem;
+    padding-right: var(--atomix-spacing-0-5);
   }
 
-  // Close — visible against dark modal surfaces
   &__close {
     color: var(--atomix-secondary-text-emphasis);
     opacity: 1;
-    transition: color 0.15s ease;
+    transition: color tok.$transition-duration-fast tok.$easing;
 
     &:hover {
       color: var(--atomix-body-color);
     }
   }
 
-  // Footer — clear border above actions
   &__footer {
     border-top: 1px solid var(--atomix-border-color);
-    padding-top: 0.75rem;
+    padding-top: var(--atomix-spacing-3);
   }
 
-  // Title — strong visual hierarchy
   &__title {
+    font-family: var(--atomix-headings-font-family);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: var(--atomix-headings-color, var(--atomix-body-color));
   }
 
-  // Sub-heading — muted descriptor
   &__sub {
     line-height: 1.5;
   }
 
-  // Content container — entrance animation
   &__content {
     animation: modal-slide-in tok.$transition-duration tok.$easing both;
   }
@@ -71,5 +52,11 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-modal__content {
+    animation: none;
   }
 }

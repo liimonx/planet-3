@@ -1,9 +1,14 @@
-// Use the same keyboard indicator across Atomix controls and linked cards.
+// Consistent keyboard indicators across Atomix controls and linked cards.
 :is(
   .c-btn,
   .c-input,
+  .c-select,
   .c-select__selected,
   .c-checkbox__input,
+  .c-toggle__switch,
+  .c-accordion__header,
+  .c-tabs__nav-btn,
+  .c-modal__close,
   .c-navbar__toggler,
   .c-navbar__brand a,
   .c-nav__link,
@@ -16,4 +21,3 @@
   outline: var(--atomix-focus-ring-width) solid var(--atomix-focus-border-color);
   outline-offset: var(--atomix-focus-ring-offset);
 }
-

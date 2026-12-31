@@ -1,10 +1,11 @@
+// Badge floating over a card header image.
 .c-card__header > .c-badge {
   inset-block-start: var(--atomix-spacing-3);
   inset-inline-start: var(--atomix-spacing-3);
   padding: var(--atomix-spacing-1) var(--atomix-spacing-3);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
   line-height: 1.4;
-  font-weight: var(--atomix-font-weight-bold);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }

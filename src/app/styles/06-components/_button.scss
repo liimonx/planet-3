@@ -1,8 +1,30 @@
+// Project button layer layered over Atomix's compiled `.c-btn`.
 .c-btn {
+  // Gold secondary buttons keep dark ink text through every interaction state.
   &--secondary {
-    --atomix-btn-color: var(--atomix-primary-text-emphasis);
-    --atomix-btn-hover-color: var(--atomix-primary-text-emphasis);
-    --atomix-btn-active-color: var(--atomix-primary-text-emphasis);
+    --atomix-btn-color: var(--atomix-dark-text-emphasis);
+    --atomix-btn-hover-color: var(--atomix-dark-text-emphasis);
+    --atomix-btn-active-color: var(--atomix-dark-text-emphasis);
+    --atomix-btn-disabled-color: var(--atomix-dark-text-emphasis);
+  }
+
+  &--glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  // Hero CTA uses the glass modifier — keep the red confident over photography.
+  &--primary.c-btn--glass {
+    --atomix-btn-hover-bg: var(--atomix-primary-hover, var(--atomix-primary));
+    --atomix-btn-border-color: color-mix(in srgb, #fff 30%, transparent);
+    --atomix-btn-hover-border-color: color-mix(in srgb, #fff 48%, transparent);
+
+    background-color: color-mix(in srgb, var(--atomix-primary) 90%, transparent);
+    box-shadow: 0 14px 32px -16px var(--atomix-primary);
+
+    &:hover {
+      background-color: var(--atomix-btn-hover-bg);
+    }
   }
 
   &--icon {

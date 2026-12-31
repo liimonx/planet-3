@@ -1,10 +1,17 @@
-/**
- * Rating Component Variable Overrides
- * =============================================================================
- * 
- * Standard rating styling for Atomix documentation.
- * 
- * @see https://atomix.design/docs/components/rating
- */
+// Testimonial rating stars — warm gold to pair with the Planet 3 palette.
+@use "../01-settings/tokens" as tok;
 
-@use "../../../../node_modules/@shohojdhara/atomix/src/styles/01-settings/settings.rating";
+.c-rating {
+  --atomix-rating-star-size: 1.125rem;
+  --atomix-rating-star-bg: var(--atomix-secondary);
+  --atomix-rating-star-half-bg: var(--atomix-secondary);
+  // Star SVG uses --atomix-rating-star-bg for both full and half fills; keep
+  // the half-star variable for clarity if Atomix starts reading it.
+  --atomix-rating-star-empty-color: var(--atomix-primary-border-subtle);
+  --atomix-rating-stars-gap: 0.125rem;
+  --atomix-rating-star-transition: transform #{tok.$transition-duration-fast} #{tok.$easing};
+
+  &__star svg {
+    filter: drop-shadow(0 1px 1px rgba(11, 15, 17, 0.12));
+  }
+}
