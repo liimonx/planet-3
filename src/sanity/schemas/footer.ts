@@ -7,15 +7,29 @@ export const footer = defineType({
   fields: [
     defineField({ name: 'copyright', title: 'Copyright Text', type: 'string' }),
     defineField({
-      name: 'links',
-      title: 'Footer Links',
+      name: 'sections',
+      title: 'Link Sections',
+      description: 'Group related links into 3–5 titled sections for the footer columns layout.',
       type: 'array',
       of: [
         {
           type: 'object',
           fields: [
-            { name: 'label', title: 'Label', type: 'string' },
-            { name: 'url', title: 'URL', type: 'string' },
+            { name: 'title', title: 'Section Title', type: 'string' },
+            {
+              name: 'links',
+              title: 'Links',
+              type: 'array',
+              of: [
+                {
+                  type: 'object',
+                  fields: [
+                    { name: 'label', title: 'Label', type: 'string' },
+                    { name: 'url', title: 'URL', type: 'string' },
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],

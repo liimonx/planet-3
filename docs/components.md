@@ -125,18 +125,26 @@ Atomix components used: `Accordion`
 
 ### `Footer`
 
-Site footer with links, social icons, and copyright.
+Site footer built with Atomix's `Footer`, `FooterSection`, and `FooterLink` composition. Brand details come from `siteSettings`, social links are passed to `Footer`'s `socialLinks` prop, and links render as grouped sections.
 
 Props:
 ```ts
 {
-  copyright: string
-  links: Array<{ label: string; url: string }>
-  socialLinks: Array<{ platform: string; url: string }>
+  brand?: string
+  brandLogo?: SanityImageSource
+  brandDescription?: string
+  copyright?: string
+  sections?: Array<{
+    title: string
+    links: Array<{ label: string; url: string }>
+  }>
+  socialLinks?: Array<{ platform: string; url: string; label?: string }>
+  layout?: 'columns' | 'centered' | 'minimal' | 'stacked' | 'flexible' | 'sidebar' | 'wide'
+  showBackToTop?: boolean
 }
 ```
 
-Atomix components used: `Container`, `Link`, `Icon`
+Atomix components used: `Footer`, `FooterSection`, `FooterLink`
 
 ---
 
@@ -170,5 +178,5 @@ page.tsx (async server component)
   ├── <Features features={featuresData} />
   ├── <Testimonials testimonials={testimonialsData} />
   ├── <Faq items={faqData} />
-  └── <Footer {...footerData} />
+  └── <FooterSection {...footerData} brand={siteName} brandLogo={logo} brandDescription={tagline} />
 ```

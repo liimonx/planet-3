@@ -102,7 +102,7 @@ Footer content.
 | Field | Type | Description |
 |---|---|---|
 | `copyright` | string | Copyright text |
-| `links` | array | Nav link groups |
+| `sections` | array | Titled link groups rendered as `FooterSection`s |
 | `socialLinks` | array | Social media URLs |
 
 ---
@@ -159,6 +159,18 @@ All queries live in `src/sanity/lib/queries.ts`.
 *[_type == "faqItem"] | order(order asc) {
   question,
   answer
+}
+```
+
+### Footer
+```groq
+*[_type == "footer"][0] {
+  copyright,
+  sections[] {
+    title,
+    links[] { label, url }
+  },
+  socialLinks
 }
 ```
 

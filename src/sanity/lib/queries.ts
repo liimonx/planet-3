@@ -44,7 +44,12 @@ export const faqQuery = groq`
 
 export const footerQuery = groq`
   *[_type == "footer"][0] {
-    copyright, links, socialLinks
+    copyright,
+    sections[] {
+      title,
+      links[] { label, url }
+    },
+    socialLinks
   }
 `
 
