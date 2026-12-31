@@ -1,6 +1,244 @@
-// Features — reset list styling for feature lists.
-.feature-list {
-  list-style: none;
-  padding-left: 0;
-  margin-bottom: 0;
+// Features — tone-coded value cards with a soft brand glow and a proof strip.
+.features-section {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        46% 42% at 50% 0%,
+        color-mix(in srgb, var(--atomix-brand) 7%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        34% 32% at 50% 100%,
+        color-mix(in srgb, var(--atomix-secondary) 6%, transparent),
+        transparent 70%
+      );
+    pointer-events: none;
+    content: '';
+  }
+
+  > .o-container {
+    position: relative;
+  }
+}
+
+.c-card.feature-card {
+  --feature-accent: var(--atomix-brand-text-emphasis);
+  --feature-soft: var(--atomix-brand-bg-subtle);
+  --feature-border: var(--atomix-brand-border-subtle);
+
+  --atomix-card-spacer-y: 1.75rem;
+  --atomix-card-spacer-x: 1.75rem;
+  --atomix-card-title-spacer-y: 0.5rem;
+  --atomix-card-title-color: var(--atomix-body-color);
+  --atomix-card-title-font-size: 1.375rem;
+  --atomix-card-text-color: var(--atomix-secondary-text-emphasis);
+  --atomix-card-text-font-size: 0.975rem;
+  --atomix-card-border-color: var(--atomix-primary-border-subtle);
+  --atomix-card-border-radius: 1.25rem;
+
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--feature-accent) 7%, transparent) 0%,
+      transparent 42%
+    ),
+    var(--atomix-primary-bg-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+
+  &::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      var(--feature-accent),
+      color-mix(in srgb, var(--feature-accent) 20%, transparent)
+    );
+    opacity: 0.55;
+    transition: opacity 0.28s ease;
+    content: '';
+  }
+
+  &::after {
+    position: absolute;
+    top: -5rem;
+    right: -4rem;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--feature-accent) 22%, transparent) 0%,
+      transparent 68%
+    );
+    opacity: 0.55;
+    transition:
+      opacity 0.28s ease,
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    content: '';
+  }
+
+  .c-card__header,
+  .c-card__body {
+    position: relative;
+    z-index: 1;
+  }
+
+  .c-card__header {
+    margin-bottom: 1.5rem;
+  }
+
+  .c-card__title {
+    margin-bottom: 0.5rem;
+    font-family: var(--atomix-headings-font-family, Georgia, serif);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .c-card__text {
+    max-width: 34rem;
+    line-height: 1.65;
+  }
+
+  &:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--feature-accent) 40%,
+      var(--atomix-primary-border-subtle)
+    );
+    box-shadow: 0 24px 48px -28px
+      color-mix(in srgb, var(--feature-accent) 55%, rgba(15, 23, 42, 0.35));
+    transform: translateY(-4px);
+
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+
+    &::after {
+      transform: scale(1.15);
+    }
+
+    .feature-card__icon {
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+        0 12px 24px -14px color-mix(in srgb, var(--feature-accent) 70%, transparent);
+      transform: translateY(-2px) rotate(-4deg) scale(1.04);
+    }
+
+    .feature-card__index {
+      color: color-mix(in srgb, var(--feature-accent) 14%, transparent);
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .c-card.feature-card {
+    --atomix-card-spacer-y: 1.25rem;
+    --atomix-card-spacer-x: 1.25rem;
+  }
+}
+
+.c-card.feature-card--brand {
+  --feature-accent: var(--atomix-brand-text-emphasis);
+  --feature-soft: var(--atomix-brand-bg-subtle);
+  --feature-border: var(--atomix-brand-border-subtle);
+}
+
+.c-card.feature-card--info {
+  --feature-accent: var(--atomix-info-text-emphasis);
+  --feature-soft: var(--atomix-info-bg-subtle);
+  --feature-border: var(--atomix-info-border-subtle);
+}
+
+.c-card.feature-card--warning {
+  --feature-accent: var(--atomix-warning-text-emphasis);
+  --feature-soft: var(--atomix-warning-bg-subtle);
+  --feature-border: var(--atomix-warning-border-subtle);
+}
+
+.c-card.feature-card--success {
+  --feature-accent: var(--atomix-success-text-emphasis);
+  --feature-soft: var(--atomix-success-bg-subtle);
+  --feature-border: var(--atomix-success-border-subtle);
+}
+
+.feature-card__icon {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--feature-accent);
+  background: linear-gradient(
+    150deg,
+    var(--feature-soft),
+    color-mix(in srgb, var(--feature-soft) 55%, var(--atomix-primary-bg-subtle))
+  );
+  border: 1px solid var(--feature-border);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 6px 14px -10px color-mix(in srgb, var(--feature-accent) 50%, transparent);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.feature-card__index {
+  font-family: var(--atomix-headings-font-family, Georgia, serif);
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--feature-accent) 42%, transparent);
+  transition: color 0.28s ease;
+}
+
+@supports not (-webkit-text-stroke: 1px currentColor) {
+  .feature-card__index {
+    color: color-mix(in srgb, var(--feature-accent) 28%, transparent);
+  }
+}
+
+.features-proof {
+  width: fit-content;
+  max-width: 100%;
+  row-gap: 0.75rem;
+  column-gap: 2rem;
+  background: color-mix(in srgb, var(--atomix-secondary-bg-subtle) 65%, transparent);
+  border-color: var(--atomix-primary-border-subtle);
+}
+
+.features-proof__item {
+  color: var(--atomix-secondary-text-emphasis);
+  white-space: nowrap;
+
+  .c-icon {
+    flex-shrink: 0;
+    color: var(--atomix-brand-text-emphasis);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-card.feature-card,
+  .c-card.feature-card:hover,
+  .feature-card__icon,
+  .feature-card__index,
+  .c-card.feature-card::before,
+  .c-card.feature-card::after {
+    transform: none;
+    transition: none;
+  }
 }

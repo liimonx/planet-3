@@ -46,6 +46,18 @@ const FALLBACK_PACKAGES: Package[] = [
 const DEFAULT_CTA_LABEL = 'Call Now'
 const DEFAULT_CTA_URL = 'tel:09638600400'
 
+/** Vivid speed tiers inspired by the Planet 3 package poster. */
+const PACKAGE_TONES = [
+  'teal',
+  'azure',
+  'violet',
+  'amber',
+  'rose',
+  'green',
+  'indigo',
+  'crimson',
+] as const
+
 function getSpeedValue(pkg: Package): string {
   const source = `${pkg.speed ?? ''} ${pkg.name ?? ''}`.trim()
   const match = source.match(/\d+(?:\.\d+)?/)
@@ -94,7 +106,7 @@ export function PackagesSection({ packages, ctaLabel, ctaUrl }: PackagesSectionP
         alignment="center"
       />
 
-      <Grid className="u-mt-8">
+      <Grid className="packages-grid u-mt-10">
         {displayPackages.map((pkg, index) => {
           const speed = getSpeedValue(pkg)
           const price = getPriceValue(pkg.price)
@@ -104,80 +116,68 @@ export function PackagesSection({ packages, ctaLabel, ctaUrl }: PackagesSectionP
           const badge = pkg.badge?.trim()
           const featured = Boolean(pkg.isHighlighted)
           const actionLabel = pkg.ctaLabel?.trim() || fallbackCtaLabel
+          const tone = PACKAGE_TONES[index % PACKAGE_TONES.length]
 
           return (
             <GridCol key={`${speed}-${index}`} xs={12} sm={6} lg={3}>
               <Card
-                size="lg"
-                elevation="sm"
-                hoverable
-                className={`u-h-100 u-cursor-default ${
-                  featured ? 'u-bg-brand-subtle u-border-brand-subtle' : ''
-                }`}
+                className={`package-card package-card--${tone} ${
+                  featured ? 'package-card--featured' : ''
+                } u-h-full u-cursor-default`}
                 aria-label={`${pkg.name?.trim() || `${speed} Mbps`} package: ${speed} Mbps for ${price} Tk per month`}
-                actions={
-                  <Button
-                    as="a"
-                    href={resolvedCtaUrl}
-                    variant={featured ? 'dark' : 'primary'}
-                    size="sm"
-                    rounded
-                    fullWidth
-                    aria-label={`${actionLabel} — ${speed} Mbps plan`}
-                  >
-                    {actionLabel}
-                  </Button>
-                }
               >
-                <div className="u-flex u-items-center u-justify-between u-gap-2">
-                  <span
-                    className={`u-inline-flex u-items-center u-justify-center u-rounded-circle u-p-2 u-text-brand-emphasis ${
-                      featured ? 'u-bg-primary-subtle' : 'u-bg-brand-subtle'
-                    }`}
-                  >
-                    <Icon name="Gauge" size="md" weight="bold" />
-                  </span>
+                <div className="package-card__header u-flex u-flex-column u-items-center u-text-center">
                   {badge && (
                     <Badge
                       label={badge}
-                      variant={featured ? 'light' : 'primary'}
+                      variant="light"
                       size="sm"
+                      className="package-card__badge"
                     />
                   )}
+                  <span className="package-card__gauge u-inline-flex u-items-center u-justify-center">
+                    <Icon name="Gauge" size={56} weight="bold" />
+                  </span>
+                  <span className="package-card__speed u-font-bold u-leading-none">{speed}</span>
+                  <span className="package-card__unit u-font-semibold">Mbps</span>
                 </div>
 
-                <div className="u-flex u-flex-column u-gap-1 u-mt-4">
-                  <div className="u-flex u-items-baseline u-gap-2">
-                    <span className="u-text-3xl u-font-bold u-leading-none">{speed}</span>
-                    <span className="u-text-sm u-font-semibold u-text-secondary-emphasis">
-                      Mbps
+                <div className="package-card__body u-flex u-flex-column u-items-center u-text-center">
+                  <div className="package-card__price-wrap u-flex u-flex-column u-items-center">
+                    <span className="package-card__price u-font-bold u-leading-none">{price}</span>
+                    <span className="package-card__currency u-font-semibold">
+                      Tk <span className="package-card__period u-font-normal">/month</span>
                     </span>
                   </div>
-                  <div className="u-flex u-items-baseline u-gap-2">
-                    <span className="u-text-2xl u-font-bold u-leading-none">{price}</span>
-                    <span className="u-text-sm u-font-semibold u-text-secondary-emphasis">
-                      Tk
-                    </span>
-                    <span className="u-text-xs u-font-medium u-text-secondary-emphasis">
-                      /month
-                    </span>
+
+                  {features.length > 0 && (
+                    <div className="package-card__features u-w-full u-border-t">
+                      <List variant="dash">
+                        {features.map((feature) => (
+                          <List.Item
+                            key={feature}
+                            className="u-text-sm u-text-secondary-emphasis"
+                          >
+                            {feature}
+                          </List.Item>
+                        ))}
+                      </List>
+                    </div>
+                  )}
+
+                  <div className="package-card__actions u-w-full">
+                    <Button
+                      as="a"
+                      href={resolvedCtaUrl}
+                      variant={featured ? 'dark' : 'primary'}
+                      rounded
+                      fullWidth
+                      aria-label={`${actionLabel} — ${speed} Mbps plan`}
+                    >
+                      {actionLabel}
+                    </Button>
                   </div>
                 </div>
-
-                {features.length > 0 && (
-                  <div className="u-border-t u-mt-4 u-pt-3">
-                    <List variant="dash">
-                      {features.map((feature) => (
-                        <List.Item
-                          key={feature}
-                          className="u-text-sm u-text-secondary-emphasis"
-                        >
-                          {feature}
-                        </List.Item>
-                      ))}
-                    </List>
-                  </div>
-                )}
               </Card>
             </GridCol>
           )

@@ -20,10 +20,10 @@ $skeleton-sizes: (
 ) !default;
 
 // ── Shimmer colours — muted, works on glass surfaces ─────────────────────────
-$skeleton-color: rgba(0, 0, 0, 0.05) !default;
-$skeleton-color-gradient-end: rgba(0, 0, 0, 0.1) !default;
-$skeleton-gradient-from-color: rgba(0, 0, 0, 0.05) !default;
-$skeleton-gradient-to-color: rgba(0, 0, 0, 0.1) !default;
+$skeleton-color: rgba(11, 15, 17, 0.055) !default;
+$skeleton-color-gradient-end: rgba(11, 15, 17, 0.11) !default;
+$skeleton-gradient-from-color: rgba(11, 15, 17, 0.055) !default;
+$skeleton-gradient-to-color: rgba(11, 15, 17, 0.11) !default;
 
 // =============================================================================
 // Skeleton Variable Configuration

@@ -11,12 +11,12 @@
 @use "./tokens" as tok;
 
 // ── Geometry ─────────────────────────────────────────────────────────────────
-$checkbox-width: 16px !default;
-$checkbox-height: 16px !default;
-$checkbox-spacer: 6px !default;
+$checkbox-width: 18px !default;
+$checkbox-height: 18px !default;
+$checkbox-spacer: 8px !default;
 
 // ── Typography ───────────────────────────────────────────────────────────────
-$checkbox-font-size: 0.8125rem !default; // 13px
+$checkbox-font-size: 0.875rem !default; // 14px
 
 // ── Text Colors ──────────────────────────────────────────────────────────────
 $checkbox-text-color: var(--atomix-body-color) !default;

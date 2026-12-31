@@ -2,18 +2,8 @@
  * Layout Variable Overrides
  * =============================================================================
  *
- * Grid system and container breakpoints sized for modern widescreen layouts.
- *
- * Container sizes:
- *   xs  360px  — small phones (retain full-bleed on tiny screens)
- *   sm  600px  — landscape phone / small tablet
- *   md  768px  — portrait tablet
- *   lg  1024px — desktop (sweet spot for docs/dashboard)
- *   xl  1280px — wide desktop
- *   xxl 1536px — ultra-wide / 4K
- *
- * Gutter: 1.5rem (24px) — generous enough for breathing room, tight enough
- * to reduce wasted whitespace on narrower desktop viewports.
+ * 12-column grid with widescreen container caps aligned to the navbar/footer
+ * rails (1440px at xxl) and a 24px gutter for comfortable breathing room.
  *
  * @see https://atomix.design/docs/design-tokens/layout
  */
@@ -29,6 +19,6 @@
     md: 768px,
     lg: 1024px,
     xl: 1280px,
-    xxl: 1536px,
+    xxl: 1440px,
   )
 );

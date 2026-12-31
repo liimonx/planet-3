@@ -11,29 +11,29 @@
 @use "./tokens" as tok;
 
 // ── Content area ─────────────────────────────────────────────────────────────
-$modal-inner-padding: 1.25rem !default;
+$modal-inner-padding: 1.5rem !default;
 $modal-content-bg: var(--atomix-primary-bg-subtle) !default;
 $modal-content-border-radius: tok.$border-radius-xxl !default;
 $modal-content-box-shadow: tok.$box-shadow-lg !default;
 
 // ── Header ───────────────────────────────────────────────────────────────────
-$modal-header-padding-bottom: 0.75rem !default;
-$modal-title-font-size: 1.125rem !default;
+$modal-header-padding-bottom: 1rem !default;
+$modal-title-font-size: 1.25rem !default;
 
 // ── Sub-heading ──────────────────────────────────────────────────────────────
-$modal-sub-margin-top: 4px !default;
-$modal-sub-font-size: 0.8125rem !default;
+$modal-sub-margin-top: 6px !default;
+$modal-sub-font-size: 0.875rem !default;
 $modal-sub-color: var(--atomix-tertiary-text-emphasis) !default;
 
 // ── Footer ───────────────────────────────────────────────────────────────────
-$modal-footer-items-gap: 0.5rem !default;
+$modal-footer-items-gap: 0.625rem !default;
 
 // ── Backdrop ─────────────────────────────────────────────────────────────────
-$modal-backdrop-opacity: 0.55 !default;
-$modal-backdrop-blur: 14px !default;
+$modal-backdrop-opacity: 0.5 !default;
+$modal-backdrop-blur: 16px !default;
 
 // ── Close icon ───────────────────────────────────────────────────────────────
-$modal-close-icon-size: 24px !default;
+$modal-close-icon-size: 22px !default;
 
 // ── Sizes ────────────────────────────────────────────────────────────────────
 $modal-sm: 340px !default;

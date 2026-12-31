@@ -13,38 +13,38 @@
 @use "./tokens" as tok;
 
 // ── Base Geometry & Spacing ──────────────────────────────────────────────────
-$btn-padding-y: 0.6875rem !default;
-$btn-padding-x: 1.25rem !default;
-$btn-line-height: 1.25 !default;
+$btn-padding-y: 0.75rem !default;
+$btn-padding-x: 1.5rem !default;
+$btn-line-height: 1.2 !default;
 $btn-border-width: 1px !default;
-$btn-inner-gap: 5px !default;
+$btn-inner-gap: 8px !default;
 
 // ── Typography ──────────────────────────────────────────────────────────────
-$btn-font-size: 1rem !default;
+$btn-font-size: 0.9375rem !default;
 $btn-font-weight: 600 !default;
-$btn-letter-spacing: 0.01em !default; // subtle tracking – aids readability
+$btn-letter-spacing: 0.005em !default; // subtle tracking – aids readability
 $btn-text-transform: none !default;
 $btn-white-space: nowrap !default;
 
 // ── Icon Sizing ─────────────────────────────────────────────────────────────
-$btn-icon-size: 15px !default;
-$btn-icon-size-sm: 13px !default;
+$btn-icon-size: 16px !default;
+$btn-icon-size-sm: 14px !default;
 $btn-icon-size-lg: 18px !default;
 
 // ── Sizing — sm ──────────────────────────────────────────────────────────────
 $btn-padding-y-sm: 0.5rem !default;
-$btn-padding-x-sm: 0.625rem !default; // 10px
-$btn-font-size-sm: 0.875rem !default;
+$btn-padding-x-sm: 0.875rem !default; // 14px
+$btn-font-size-sm: 0.8125rem !default;
 
 // ── Sizing — lg ──────────────────────────────────────────────────────────────
-$btn-padding-y-lg: 0.8125rem !default;
-$btn-padding-x-lg: 1.375rem !default; // 22px
-$btn-font-size-lg: 1.0625rem !default;
+$btn-padding-y-lg: 0.875rem !default;
+$btn-padding-x-lg: 1.75rem !default; // 28px
+$btn-font-size-lg: 1rem !default;
 
 // ── Border Radius ────────────────────────────────────────────────────────────
-$btn-border-radius: tok.$border-radius-xl !default;    // 10px
-$btn-border-radius-sm: tok.$border-radius-lg !default; // 8px
-$btn-border-radius-lg: tok.$border-radius-xl !default; // 10px
+$btn-border-radius: 0.875rem !default; // 14px
+$btn-border-radius-sm: tok.$border-radius-lg !default; // 12px
+$btn-border-radius-lg: 0.875rem !default; // 14px
 
 // ── Shadows ──────────────────────────────────────────────────────────────────
 $btn-box-shadow: tok.$box-shadow-xs !default;
@@ -52,7 +52,7 @@ $btn-hover-shadow: tok.$box-shadow-sm !default;
 $btn-active-shadow: tok.$box-shadow-xs !default;
 
 // ── Hover & Active Micro-Transforms ─────────────────────────────────────────
-$btn-hover-transform: translateY(-1px) !default;
+$btn-hover-transform: translateY(-2px) !default;
 $btn-active-transform: translateY(0px) !default;
 
 // ── Hover Color Blend Amounts ───────────────────────────────────────────────
@@ -67,12 +67,12 @@ $btn-active-border-tint-amount: 8% !default;
 
 // ── Focus Ring ───────────────────────────────────────────────────────────────
 $btn-focus-width: 3px !default;
-$btn-focus-shadow-opacity: 0.22 !default;
+$btn-focus-shadow-opacity: 0.25 !default;
 $btn-focus-outline: 2px solid var(--atomix-primary) !default;
 $btn-focus-outline-offset: 2px !default;
 
 // ── Disabled State ───────────────────────────────────────────────────────────
-$btn-disabled-opacity: 0.5 !default;
+$btn-disabled-opacity: 0.45 !default;
 $btn-disabled-color: var(--atomix-disabled-text-emphasis) !default;
 $btn-disabled-bg: var(--atomix-secondary-bg-subtle) !default;
 $btn-disabled-border-color: var(--atomix-border-color) !default;

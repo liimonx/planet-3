@@ -11,21 +11,21 @@
 @use "./tokens" as tok;
 
 // ── Container ────────────────────────────────────────────────────────────────
-$dropdown-min-width: 200px !default;
+$dropdown-min-width: 220px !default;
 $dropdown-font-size: 0.875rem !default; // 14px
 $dropdown-color: var(--atomix-body-color) !default;
 $dropdown-bg: var(--atomix-primary-bg-subtle) !default;
-$dropdown-border-color: var(--atomix-border-color) !default;
+$dropdown-border-color: var(--atomix-primary-border-subtle) !default;
 $dropdown-border-radius: tok.$border-radius-xxl !default; // 14px — rounder than buttons
 $dropdown-border-width: 1px !default;
-$dropdown-padding-x: 6px !default;
-$dropdown-padding-y: 6px !default;
-$dropdown-spacer: 4px !default;
+$dropdown-padding-x: 8px !default;
+$dropdown-padding-y: 8px !default;
+$dropdown-spacer: 6px !default;
 $dropdown-box-shadow: tok.$box-shadow-md !default;
 
 // ── Items ────────────────────────────────────────────────────────────────────
-$dropdown-item-padding-x: 10px !default;
-$dropdown-item-padding-y: 8px !default;
+$dropdown-item-padding-x: 12px !default;
+$dropdown-item-padding-y: 9px !default;
 $dropdown-item-hover-color: var(--atomix-body-color) !default;
 $dropdown-item-hover-bg: var(--atomix-secondary-bg-subtle) !default;
 
@@ -35,19 +35,19 @@ $dropdown-link-hover-color: var(--atomix-brand-text-emphasis) !default;
 $dropdown-link-hover-bg: var(--atomix-brand-bg-subtle) !default;
 $dropdown-link-active-color: var(--atomix-brand-text-emphasis) !default;
 $dropdown-link-active-bg: var(--atomix-brand-bg-subtle) !default;
-$dropdown-link-border-radius: 0.5rem !default;
+$dropdown-link-border-radius: 0.625rem !default;
 
 // ── Header ───────────────────────────────────────────────────────────────────
 $dropdown-header-color: var(--atomix-tertiary-text-emphasis) !default;
-$dropdown-header-padding: 6px 10px !default;
+$dropdown-header-padding: 8px 12px !default;
 
 // ── Divider ──────────────────────────────────────────────────────────────────
-$dropdown-divider-margin-y: 6px !default;
+$dropdown-divider-margin-y: 8px !default;
 $dropdown-divider-bg: var(--atomix-border-color) !default;
 
 // ── Animation ────────────────────────────────────────────────────────────────
-$dropdown-animation-duration: 0.22s !default;
-$dropdown-animation-timing: cubic-bezier(0.16, 1, 0.3, 1) !default;
+$dropdown-animation-duration: 0.2s !default;
+$dropdown-animation-timing: cubic-bezier(0.22, 1, 0.36, 1) !default;
 
 // =============================================================================
 // Dropdown Variable Configuration

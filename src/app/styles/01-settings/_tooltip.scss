@@ -11,9 +11,9 @@
 @use "./tokens" as tok;
 
 // ── Geometry ─────────────────────────────────────────────────────────────────
-$tooltip-max-width: 220px !default;
-$tooltip-padding-x: 10px !default;
-$tooltip-padding-y: 6px !default;
+$tooltip-max-width: 240px !default;
+$tooltip-padding-x: 12px !default;
+$tooltip-padding-y: 8px !default;
 $tooltip-arrow-size: 10px !default;
 
 // ── Surface ──────────────────────────────────────────────────────────────────

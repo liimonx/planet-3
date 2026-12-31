@@ -20,11 +20,11 @@ $avatar-size: (
 
 // Border radius map — matching the sizes + circle option
 $avatar-border-radius: (
-  xs: 4px,
-  sm: 6px,
-  md: 8px,
-  lg: 10px,
-  xl: 12px,
+  xs: 6px,
+  sm: 8px,
+  md: 10px,
+  lg: 12px,
+  xl: 16px,
   circle: 50%
 ) !default;
 
@@ -50,7 +50,7 @@ $avatar-fit: cover !default;
 
 // Interactive hover/active states
 $avatar-hover-opacity: 0.85 !default;
-$avatar-focus-ring-width: 2px !default;
+$avatar-focus-ring-width: 3px !default;
 $avatar-focus-ring-color: var(--atomix-primary) !default;
 $avatar-disabled-opacity: 0.45 !default;
 

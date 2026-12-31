@@ -11,13 +11,13 @@
 @use "./tokens" as tok;
 
 // ── Link Geometry ────────────────────────────────────────────────────────────
-$nav-link-padding-x: 12px !default;
-$nav-link-padding-y: 8px !default;
+$nav-link-padding-x: 14px !default;
+$nav-link-padding-y: 10px !default;
 $nav-item-gap-x: 4px !default;
-$nav-link-inner-gap: 6px !default;
+$nav-link-inner-gap: 8px !default;
 
 // ── Typography ───────────────────────────────────────────────────────────────
-$nav-link-font-size: 0.875rem !default; // 14px
+$nav-link-font-size: 0.9375rem !default; // 15px
 $nav-link-font-weight: 500 !default;
 
 // ── Colors ───────────────────────────────────────────────────────────────────

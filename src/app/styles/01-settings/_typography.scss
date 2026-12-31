@@ -1,10 +1,17 @@
-// Ecomart storefront typography
+/**
+ * Typography Variable Overrides
+ * =============================================================================
+ *
+ * Editorial poster pairing: clean Inter for interface and body copy, Georgia
+ * serif for headlines, plus a calm 1.6 body rhythm and tight display tracking.
+ */
+
 @use "../../../../node_modules/@shohojdhara/atomix/src/styles/01-settings/settings.typography"
   with (
   // ── Font Families ────────────────────────────────────────────────────────
-  $font-family-base: ("Inter", system-ui, -apple-system, sans-serif),
-  $font-family-sans-serif: ("Inter", system-ui, -apple-system, sans-serif),
-  $headings-font-family: (Georgia, "Times New Roman", serif),
+  $font-family-base: ("Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif),
+  $font-family-sans-serif: ("Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif),
+  $headings-font-family: (Georgia, "Times New Roman", Times, serif),
   $font-family-monospace: (
     "JetBrains Mono",
     "Fira Code",
@@ -14,6 +21,7 @@
     Consolas,
     monospace
   ),
+
   // ── Font Weights ──────────────────────────────────────────────────────────
   $font-weight-light: 300,
   $font-weight-normal: 400,
@@ -31,40 +39,34 @@
   $font-size-lg: 1.125rem,
   $font-size-xl: 1.25rem,
 
-  $h1-font-size: 2.5rem,
-  $h2-font-size: 2rem,
-  $h3-font-size: 1.375rem,
-  $h4-font-size: 1.125rem,
-  $h5-font-size: 1rem,
+  $h1-font-size: 2.75rem,
+  $h2-font-size: 2.125rem,
+  $h3-font-size: 1.5rem,
+  $h4-font-size: 1.25rem,
+  $h5-font-size: 1.0625rem,
   $h6-font-size: 0.875rem,
-  // ── Display Sizes ─────────────────────────────────────────────────────────
-  $display-1: 2.25rem,
 
-  // 36px (matches display-lg)
+  // ── Display Sizes ─────────────────────────────────────────────────────────
+  $display-1: 3.25rem,
+
   // ── Line Heights ──────────────────────────────────────────────────────────
-  $line-height-base: 1.4285,
-  // 20/14 (matches body-md)
-  $line-height-sm: 1.3846,
-  // 18/13 (matches body-sm)
-  $line-height-lg: 1.6,
+  $line-height-base: 1.6,
+  $line-height-sm: 1.45,
+  $line-height-lg: 1.7,
 
   // ── Heading Defaults ──────────────────────────────────────────────────────
   $headings-font-weight: 700,
-  $headings-line-height: 1.22,
-  // 44/36 (matches display-lg)
+  $headings-line-height: 1.18,
   $headings-margin-bottom: 0,
 
-  // ── Letter Spacing (via heading-specific vars) ────────────────────────────
-  $h1-letter-spaceing: -0.02em,
-  // matches display-lg
-  $h2-letter-spaceing: -0.01em,
-  // matches headline-md
-  $h3-letter-spaceing: 0em,
-  $h4-letter-spaceing: 0em,
+  // ── Letter Spacing ────────────────────────────────────────────────────────
+  $h1-letter-spaceing: -0.03em,
+  $h2-letter-spaceing: -0.02em,
+  $h3-letter-spaceing: -0.015em,
+  $h4-letter-spaceing: -0.01em,
   $h5-letter-spaceing: 0em,
-  $h6-letter-spaceing: 0.05em,
+  $h6-letter-spaceing: 0.06em,
 
-  // matches label-caps
   // ── Paragraph ─────────────────────────────────────────────────────────────
   $paragraph-margin-bottom: 0
 );

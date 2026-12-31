@@ -8,34 +8,36 @@
  * @see https://atomix.design/docs/components/accordion
  */
 
+@use "./tokens" as tok;
+
 // ── Dimensions ───────────────────────────────────────────────────────────────
 $accordion-width: 100% !default;
-$accordion-padding-x: 16px !default;
-$accordion-padding-y: 12px !default;
+$accordion-padding-x: 20px !default;
+$accordion-padding-y: 16px !default;
 
 // ── Border ───────────────────────────────────────────────────────────────────
 $accordion-border-width: 1px !default;
-$accordion-border-color: transparent !default;
+$accordion-border-color: var(--atomix-primary-border-subtle) !default;
 $accordion-border-radius: 1rem !default;
 
 // ── Body ─────────────────────────────────────────────────────────────────────
-$accordion-body-padding-x: 16px !default;
-$accordion-body-padding-y: 6px !default;
+$accordion-body-padding-x: 20px !default;
+$accordion-body-padding-y: 8px !default;
 $accordion-body-color: var(--atomix-body-color) !default;
 $accordion-body-bg: var(--atomix-primary-bg-subtle) !default;
 
 // ── Header ───────────────────────────────────────────────────────────────────
-$accordion-header-padding-x: 16px !default;
-$accordion-header-padding-y: 12px !default;
+$accordion-header-padding-x: 20px !default;
+$accordion-header-padding-y: 16px !default;
 $accordion-header-color: var(--atomix-body-color) !default;
 $accordion-header-bg: var(--atomix-primary-bg-subtle) !default;
 $accordion-header-bg-hover: var(--atomix-secondary-bg-subtle) !default;
-$accordion-header-font-size: 0.8125rem !default; // 13px
+$accordion-header-font-size: 0.9375rem !default; // 15px
 $accordion-header-font-weight: 600 !default;
-$accordion-header-inner-gap: 8px !default;
+$accordion-header-inner-gap: 12px !default;
 
 // ── Icon ─────────────────────────────────────────────────────────────────────
-$accordion-icon-size: 16px !default;
+$accordion-icon-size: 18px !default;
 $accordion-icon-color: var(--atomix-tertiary-text-emphasis) !default;
 $accordion-icon-transform: 180deg !default;
 
@@ -44,11 +46,11 @@ $accordion-disable-color: var(--atomix-disabled-text-emphasis) !default;
 $accordion-focus-border-color: var(--atomix-primary) !default;
 
 // ── Transitions ──────────────────────────────────────────────────────────────
-$accordion-transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1) !default;
-$accordion-panel-transition: height 0.3s cubic-bezier(0.23, 1, 0.32, 1) !default;
+$accordion-transition: all tok.$transition-duration tok.$easing !default;
+$accordion-panel-transition: height tok.$transition-duration tok.$easing !default;
 
 // ── Item Gap ─────────────────────────────────────────────────────────────────
-$accordion-item-gap: 6px !default; // gap between items
+$accordion-item-gap: 8px !default; // gap between items
 
 // ── Features ─────────────────────────────────────────────────────────────────
 $accordion-enable-glass: true !default;

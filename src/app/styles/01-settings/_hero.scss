@@ -10,22 +10,22 @@
 
 // ── Spacing — Generous Vertical Breathing Room ──────────────────────────────
 $hero-padding-x: 0px !default; // full-bleed horizontally
-$hero-padding-y: 8rem !default;  // 128px — impactful vertical space
-$hero-spacer-y: 5rem !default;   // 80px — column gutter rhythm
+$hero-padding-y: clamp(6rem, 11vw, 9rem) !default; // responsive vertical breathing room
+$hero-spacer-y: 4rem !default; // 64px — column gutter rhythm
 
 // ── Background & Overlay ─────────────────────────────────────────────────────
 $hero-bg: transparent !default;
 $hero-overlay: var(--atomix-brand-bg-subtle) !default;
-$hero-overlay-opacity: 0.45 !default;
+$hero-overlay-opacity: 0.42 !default;
 
 // ── Subtitle Typography ──────────────────────────────────────────────────────
-$hero-subtitle-font-size: 1.125rem !default;
+$hero-subtitle-font-size: 1rem !default;
 $hero-subtitle-color: var(--atomix-primary) !default;
-$hero-subtitle-font-weight: 500 !default;
-$hero-subtitle-margin-bottom: 0.75rem !default; // 12px
+$hero-subtitle-font-weight: 600 !default;
+$hero-subtitle-margin-bottom: 1rem !default; // 16px
 
 // ── Title Typography ─────────────────────────────────────────────────────────
-$hero-title-font-size: clamp(3rem, 5vw, 4.25rem) !default;
+$hero-title-font-size: clamp(2.75rem, 5.5vw, 4.5rem) !default;
 $hero-title-color: var(--atomix-body-color) !default;
 $hero-title-font-weight: 700 !default;
 
@@ -33,15 +33,15 @@ $hero-title-font-weight: 700 !default;
 $hero-text-font-size: 1.125rem !default; // 18px — comfortable reading
 $hero-text-color: var(--atomix-secondary-text-emphasis) !default;
 $hero-text-font-weight: 400 !default;
-$hero-text-margin-top: 1.25rem !default; // 20px
+$hero-text-margin-top: 1.5rem !default; // 24px
 
 // ── Actions Row ──────────────────────────────────────────────────────────────
-$hero-actions-margin-top: 1.75rem !default;
-$hero-actions-inner-gap: 0.75rem !default;  // 12px
+$hero-actions-margin-top: 2rem !default;
+$hero-actions-inner-gap: 0.875rem !default; // 14px
 
 // ── Grid & Content Width ─────────────────────────────────────────────────────
-$hero-grid-gutter: 64px !default;
-$hero-content-width: 560px !default;
+$hero-grid-gutter: 56px !default;
+$hero-content-width: 600px !default;
 
 // =============================================================================
 // Hero Variable Configuration

@@ -11,7 +11,7 @@
 @use "./tokens" as tok;
 
 // ── Label Gap ────────────────────────────────────────────────────────────────
-$toggle-gap: 8px !default;
+$toggle-gap: 10px !default;
 
 // ── Track Colours ────────────────────────────────────────────────────────────
 $toggle-switch-on-bg: var(--atomix-primary) !default;
@@ -25,10 +25,10 @@ $toggle-switch-width-sm: 44px !default;
 $toggle-switch-height-sm: 24px !default;
 
 // ── Track Sizes — MD (Default) ───────────────────────────────────────────────
-$toggle-switch-width-md: 32px !default;
-$toggle-switch-height-md: 18px !default;
-$toggle-switch-width: 32px !default;
-$toggle-switch-height: 18px !default;
+$toggle-switch-width-md: 36px !default;
+$toggle-switch-height-md: 20px !default;
+$toggle-switch-width: 36px !default;
+$toggle-switch-height: 20px !default;
 
 // ── Handle ───────────────────────────────────────────────────────────────────
 $toggle-switch-handle-bg: #ffffff !default;
@@ -40,13 +40,13 @@ $toggle-switch-handle-width-sm: 20px !default;
 $toggle-switch-handle-height-sm: 20px !default;
 
 // ── Handle Sizes — MD (Default) ──────────────────────────────────────────────
-$toggle-switch-handle-width-md: 14px !default;
-$toggle-switch-handle-height-md: 14px !default;
-$toggle-switch-handle-width: 14px !default;
-$toggle-switch-handle-height: 14px !default;
+$toggle-switch-handle-width-md: 16px !default;
+$toggle-switch-handle-height-md: 16px !default;
+$toggle-switch-handle-width: 16px !default;
+$toggle-switch-handle-height: 16px !default;
 
 // ── Label ────────────────────────────────────────────────────────────────────
-$toggle-label-font-size: 0.8125rem !default; // 13px
+$toggle-label-font-size: 0.875rem !default; // 14px
 $toggle-label-color: var(--atomix-body-color) !default;
 
 // =============================================================================

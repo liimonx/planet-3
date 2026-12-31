@@ -9,13 +9,13 @@
  */
 
 // ── Nav button — geometry & spacing ──────────────────────────────────────────
-$tabs-nav-btn-padding-x: 12px !default;
-$tabs-nav-btn-padding-y: 8px !default;
+$tabs-nav-btn-padding-x: 16px !default;
+$tabs-nav-btn-padding-y: 10px !default;
 $tabs-nav-btn-border-radius: 0px !default; // flat underline style
 
 // ── Nav button — typography ──────────────────────────────────────────────────
-$tabs-nav-btn-font-size: 0.8125rem !default; // 13px – tight, compact label
-$tabs-nav-btn-font-weight: 500 !default;
+$tabs-nav-btn-font-size: 0.875rem !default; // 14px – crisp label
+$tabs-nav-btn-font-weight: 600 !default;
 
 // ── Nav button — colors ──────────────────────────────────────────────────────
 $tabs-nav-btn-color: var(--atomix-tertiary-text-emphasis) !default;
@@ -33,13 +33,13 @@ $tabs-nav-btn-border-active-color: var(--atomix-primary) !default;
 $tabs-nav-btn-border-disabled-color: var(--atomix-border-color) !default;
 
 // ── Spacings ─────────────────────────────────────────────────────────────────
-$tabs-nav-btns-gap: 0px !default;
-$tabs-nav-btn-inner-gap: 4px !default;
-$tab-nav-btn-icon-size: 16px !default;
+$tabs-nav-btns-gap: 4px !default;
+$tabs-nav-btn-inner-gap: 6px !default;
+$tab-nav-btn-icon-size: 18px !default;
 
 // ── Panel content padding ────────────────────────────────────────────────────
 $tabs-panel-padding-x: 0px !default;
-$tabs-panel-padding-y: 16px !default;
+$tabs-panel-padding-y: 20px !default;
 
 // =============================================================================
 // Tabs Variable Configuration

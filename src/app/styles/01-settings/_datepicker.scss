@@ -9,20 +9,20 @@
  */
 
 // ── Calendar Popup Padding ───────────────────────────────────────────────────
-$datepicker-padding-x: 10px !default;
-$datepicker-padding-y: 12px !default;
+$datepicker-padding-x: 12px !default;
+$datepicker-padding-y: 14px !default;
 
 // ── Calendar Popup Surface ───────────────────────────────────────────────────
-$datepicker-border-radius: 0.875rem !default; // 14px — generously rounded
+$datepicker-border-radius: 1rem !default; // 16px — generously rounded
 $datepicker-border-width: 1px !default;
 $datepicker-border-color: var(--atomix-border-color) !default;
 
 // ── Body Inner Padding ───────────────────────────────────────────────────────
-$datepicker-body-padding-x: 6px !default;
-$datepicker-body-padding-y: 6px !default;
+$datepicker-body-padding-x: 8px !default;
+$datepicker-body-padding-y: 8px !default;
 
 // ── Month Header Typography ──────────────────────────────────────────────────
-$datepicker-month-font-size: 0.875rem !default; // 14px
+$datepicker-month-font-size: 0.9375rem !default; // 15px
 $datepicker-month-font-weight: 700 !default;
 
 // ── Year Label Typography ────────────────────────────────────────────────────
@@ -32,14 +32,14 @@ $datepicker-year-font-weight: 700 !default;
 // ── Weekday Header Row ───────────────────────────────────────────────────────
 $datepicker-week-font-size: 0.6875rem !default; // 11px
 $datepicker-week-font-weight: 600 !default;
-$datepicker-week-width: 36px !default;
-$datepicker-week-height: 32px !default;
+$datepicker-week-width: 38px !default;
+$datepicker-week-height: 34px !default;
 
 // ── Day Cells ────────────────────────────────────────────────────────────────
-$datepicker-day-font-size: 0.8125rem !default; // 13px
+$datepicker-day-font-size: 0.875rem !default; // 14px
 $datepicker-day-font-weight: 400 !default;
-$datepicker-day-width: 36px !default;
-$datepicker-day-height: 36px !default;
+$datepicker-day-width: 38px !default;
+$datepicker-day-height: 38px !default;
 $datepicker-day-hover-bg: var(--atomix-secondary-bg-subtle) !default;
 $datepicker-day-border-radius: 9999px !default;
 

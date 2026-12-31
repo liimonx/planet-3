@@ -5,16 +5,16 @@ $black: #000000;
 $white: #ffffff;
 
 // Planet 3 Red — logo, headline and primary CTA
-$primary-1: #fff1f0;
-$primary-2: #ffe2e0;
-$primary-3: #ffc8c4;
-$primary-4: #ffa29c;
+$primary-1: #fff2f1;
+$primary-2: #ffe3e1;
+$primary-3: #ffc9c5;
+$primary-4: #ffa39d;
 $primary-5: #ff6b62;
 $primary-6: #dc0000;
-$primary-7: #b80000;
-$primary-8: #960000;
-$primary-9: #740000;
-$primary-10: #450000;
+$primary-7: #bd0000;
+$primary-8: #9b0000;
+$primary-9: #790000;
+$primary-10: #4a0000;
 
 // Gold / Amber — Tk currency, ribbon arrows and secondary accents
 $secondary-1: #fffbe8;
@@ -29,21 +29,21 @@ $secondary-9: #754d00;
 $secondary-10: #4d3200;
 
 // ── Red — Danger / Error (Planet 3 Red) ────────────────────────────
-$red-1: #fff1f0;
-$red-2: #ffe2e0;
-$red-3: #ffc8c4;
-$red-4: #ffa29c;
+$red-1: #fff2f1;
+$red-2: #ffe3e1;
+$red-3: #ffc9c5;
+$red-4: #ffa39d;
 $red-5: #ff6b62;
 $red-6: #e00000;
-$red-7: #b80000;
-$red-8: #960000;
-$red-9: #740000;
-$red-10: #450000;
+$red-7: #bd0000;
+$red-8: #9b0000;
+$red-9: #790000;
+$red-10: #4a0000;
 
 // ── Green — Success (Poster 60 Mbps Green) ─────────────────────────
-$green-1: #f3fbea;
-$green-2: #e4f5d3;
-$green-3: #c8eaa8;
+$green-1: #f4fbea;
+$green-2: #e5f5d4;
+$green-3: #c9eaa9;
 $green-4: #9ddc6d;
 $green-5: #67c33a;
 $green-6: #2c8606;
@@ -76,29 +76,29 @@ $blue-8: #042b76;
 $blue-9: #03225c;
 $blue-10: #021537;
 
-// Cool neutrals — poster whites, charcoal footer and black headings
-$gray-1: #fafafa;
-$gray-2: #f3f4f4;
-$gray-3: #e5e7e8;
-$gray-4: #cfd4d6;
-$gray-5: #99a2a5;
-$gray-6: #697377;
-$gray-7: #4a5458;
-$gray-8: #303a3d;
-$gray-9: #1c2224;
-$gray-10: #121719;
-$gray-11: #0b0f11;
+// Cool ink neutrals — crisp whites, calm mid-greys and deep charcoal
+$gray-1: #fbfbfc;
+$gray-2: #f4f5f7;
+$gray-3: #e8eaed;
+$gray-4: #d4d8dd;
+$gray-5: #9ba3ad;
+$gray-6: #6b7480;
+$gray-7: #4a525d;
+$gray-8: #2f363f;
+$gray-9: #1b2027;
+$gray-10: #12161c;
+$gray-11: #0a0d11;
 
 // Primitives Overlay
-$overlay-1: rgba($black, 0.3) !default;
-$overlay-2: rgba($gray-8, 0.6) !default;
+$overlay-1: rgba($black, 0.32) !default;
+$overlay-2: rgba($gray-8, 0.62) !default;
 
-//Text colors emphasis
+// Text colors emphasis
 $primary-text: $gray-9 !default;
 $secondary-text: $gray-7 !default;
 $tertiary-text: $gray-6 !default;
 $disabled-text: $gray-5 !default;
-$invert-text: $gray-10 !default;
+$invert-text: $gray-1 !default;
 $brand-text: $primary-6 !default;
 $error-text: $red-7 !default;
 $success-text: $green-8 !default;
@@ -109,10 +109,10 @@ $dark-text: $gray-9 !default;
 
 // Text colors dark emphasis
 $primary-text-dark: $white !default;
-$secondary-text-dark: $gray-4 !default;
+$secondary-text-dark: $gray-3 !default;
 $tertiary-text-dark: $gray-5 !default;
 $disabled-text-dark: $gray-6 !default;
-$invert-text-dark: $gray-2 !default;
+$invert-text-dark: $gray-10 !default;
 $brand-text-dark: $primary-2 !default;
 $error-text-dark: $red-4 !default;
 $success-text-dark: $green-4 !default;
@@ -126,11 +126,11 @@ $primary-bg: $white !default;
 $secondary-bg: $gray-2 !default;
 $tertiary-bg: $gray-3 !default;
 $invert-bg: $gray-10 !default;
-$brand-bg: $primary-2 !default;
-$error-bg: $red-2 !default;
-$success-bg: $green-2 !default;
-$warning-bg: $yellow-2 !default;
-$info-bg: $blue-2 !default;
+$brand-bg: $primary-1 !default;
+$error-bg: $red-1 !default;
+$success-bg: $green-1 !default;
+$warning-bg: $yellow-1 !default;
+$info-bg: $blue-1 !default;
 $light-bg: $gray-2 !default;
 $dark-bg: $gray-9 !default;
 
@@ -139,7 +139,7 @@ $primary-bg-dark: $gray-11 !default;
 $secondary-bg-dark: $gray-8 !default;
 $tertiary-bg-dark: $gray-7 !default;
 $invert-bg-dark: $white !default;
-$brand-bg-dark: $primary-8 !default;
+$brand-bg-dark: $primary-9 !default;
 $error-bg-dark: $red-10 !default;
 $success-bg-dark: $green-9 !default;
 $warning-bg-dark: $yellow-10 !default;
@@ -148,30 +148,30 @@ $light-bg-dark: $gray-2 !default;
 $dark-bg-dark: $gray-9 !default;
 
 // Border color
-$primary-border: $gray-4 !default;
+$primary-border: $gray-3 !default;
 $secondary-border: $gray-9 !default;
 $brand-border: $primary-6 !default;
 $error-border: $red-6 !default;
 $success-border: $green-6 !default;
 $warning-border: $yellow-6 !default;
 $info-border: $blue-6 !default;
-$light-border: $gray-1 !default;
+$light-border: $gray-2 !default;
 $dark-border: $gray-9 !default;
 
 // Border color dark
 $primary-border-dark: $gray-7 !default;
 $secondary-border-dark: $gray-1 !default;
-$brand-border-dark: $primary-6 !default;
-$error-border-dark: $red-6 !default;
-$success-border-dark: $green-6 !default;
-$warning-border-dark: $yellow-6 !default;
-$info-border-dark: $blue-6 !default;
+$brand-border-dark: $primary-5 !default;
+$error-border-dark: $red-5 !default;
+$success-border-dark: $green-5 !default;
+$warning-border-dark: $yellow-5 !default;
+$info-border-dark: $blue-5 !default;
 $light-border-dark: $gray-2 !default;
 $dark-border-dark: $gray-8 !default;
 
 // theme colors
 $primary: $primary-6 !default;
-$secondary: $secondary-3 !default;
+$secondary: $secondary-4 !default;
 $light: $gray-1 !default;
 $dark: $gray-9 !default;
 $success: $green-6 !default;
@@ -191,7 +191,7 @@ $error-dark: $red-6 !default;
 
 // Theme hover background
 $primary-hover: $primary-7 !default;
-$secondary-hover: $secondary-4 !default;
+$secondary-hover: $secondary-5 !default;
 $light-hover: $gray-3 !default;
 $dark-hover: $gray-8 !default;
 $success-hover: $green-7 !default;
@@ -209,7 +209,7 @@ $success-hover-dark: $green-5 !default;
 $warning-hover-dark: $yellow-6 !default;
 $error-hover-dark: $red-5 !default;
 
-//  Mischelleneous Colors
+// Miscellaneous Colors
 $color-contrast-dark: $black !default;
 $color-contrast-light: $white !default;
 
@@ -252,18 +252,24 @@ $component-active-color: $white !default;
 $component-active-bg: $primary !default;
 
 // Gradient theme colors for light mode
-$gradient-primary: linear-gradient(135deg, $primary-2, $primary-3, $primary-4) !default;
-$gradient-secondary: linear-gradient(135deg, $secondary-1, $secondary-2, $secondary-3) !default;
+$gradient-primary: linear-gradient(135deg, $primary-1, $primary-3, $primary-5) !default;
+$gradient-secondary: linear-gradient(135deg, $secondary-1, $secondary-3, $secondary-5) !default;
 $gradient-light: linear-gradient(135deg, $gray-1, $gray-2, $gray-3) !default;
 $gradient-dark: linear-gradient(135deg, $gray-7, $gray-9, $black) !default;
-$gradient-success: linear-gradient(135deg, $green-3, $green-5, $green-6) !default;
-$gradient-info: linear-gradient(135deg, $blue-3, $blue-5, $blue-6) !default;
-$gradient-warning: linear-gradient(135deg, $yellow-3, $yellow-5, $yellow-6) !default;
-$gradient-error: linear-gradient(135deg, $red-3, $red-5, $red-6) !default;
+$gradient-success: linear-gradient(135deg, $green-2, $green-4, $green-6) !default;
+$gradient-info: linear-gradient(135deg, $blue-2, $blue-4, $blue-6) !default;
+$gradient-warning: linear-gradient(135deg, $yellow-2, $yellow-4, $yellow-6) !default;
+$gradient-error: linear-gradient(135deg, $red-2, $red-4, $red-6) !default;
 
 // Gradient theme colors for dark mode
-$gradient-warning-dark: linear-gradient(135deg, $yellow-10, $yellow-8, $yellow-9) !default;
-$gradient-error-dark: linear-gradient(135deg, $red-10, $red-7, $red-10) !default;
+$gradient-primary-dark: linear-gradient(135deg, $primary-10, $primary-8, $primary-6) !default;
+$gradient-secondary-dark: linear-gradient(135deg, $secondary-10, $secondary-8, $secondary-6) !default;
+$gradient-light-dark: linear-gradient(135deg, $gray-7, $gray-9, $gray-11) !default;
+$gradient-dark-dark: linear-gradient(135deg, $black, $gray-9, $gray-7) !default;
+$gradient-success-dark: linear-gradient(135deg, $green-10, $green-8, $green-6) !default;
+$gradient-info-dark: linear-gradient(135deg, $blue-10, $blue-8, $blue-6) !default;
+$gradient-warning-dark: linear-gradient(135deg, $yellow-10, $yellow-8, $yellow-6) !default;
+$gradient-error-dark: linear-gradient(135deg, $red-10, $red-8, $red-6) !default;
 
 // =============================================================================
 // Atomix Settings Override
@@ -341,7 +347,8 @@ $gradient-error-dark: linear-gradient(135deg, $red-10, $red-7, $red-10) !default
   // Primitives Overlay
   $overlay-1: $overlay-1,
   $overlay-2: $overlay-2,
-  //Text colors emphasis
+
+  // Text colors emphasis
   $primary-text: $primary-text,
   $secondary-text: $secondary-text,
   $tertiary-text: $tertiary-text,
@@ -457,7 +464,7 @@ $gradient-error-dark: linear-gradient(135deg, $red-10, $red-7, $red-10) !default
   $warning-hover-dark: $warning-hover-dark,
   $error-hover-dark: $error-hover-dark,
 
-  //  Mischelleneous Colors
+  // Miscellaneous Colors
   $color-contrast-dark: $color-contrast-dark,
   $color-contrast-light: $color-contrast-light,
 
@@ -486,7 +493,7 @@ $gradient-error-dark: linear-gradient(135deg, $red-10, $red-7, $red-10) !default
   $link-hover-color-dark: $link-hover-color-dark,
   $code-color-dark: $code-color-dark,
   $border-color-translucent-dark: $border-color-translucent-dark,
-  
+
   // Form validation dark mode colors
   $form-valid-color-dark: $form-valid-color-dark,
   $form-valid-border-color-dark: $form-valid-border-color-dark,
@@ -508,8 +515,14 @@ $gradient-error-dark: linear-gradient(135deg, $red-10, $red-7, $red-10) !default
   $gradient-info: $gradient-info,
   $gradient-warning: $gradient-warning,
   $gradient-error: $gradient-error,
-  
+
   // Gradient theme colors for dark mode
+  $gradient-primary-dark: $gradient-primary-dark,
+  $gradient-secondary-dark: $gradient-secondary-dark,
+  $gradient-light-dark: $gradient-light-dark,
+  $gradient-dark-dark: $gradient-dark-dark,
+  $gradient-success-dark: $gradient-success-dark,
+  $gradient-info-dark: $gradient-info-dark,
   $gradient-warning-dark: $gradient-warning-dark,
   $gradient-error-dark: $gradient-error-dark
 );

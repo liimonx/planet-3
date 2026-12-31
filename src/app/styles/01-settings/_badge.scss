@@ -9,21 +9,21 @@
  */
 
 // ── Typography ──────────────────────────────────────────────────────────────
-$badge-font-size: 0.625rem !default; // 10px — micro label
+$badge-font-size: 0.6875rem !default; // 11px — micro label
 $badge-font-weight: 600 !default;
 
 // ── Padding ──────────────────────────────────────────────────────────────────
-$badge-padding-x: 6px !default;
-$badge-padding-y: 2px !default;
-$badge-padding-y-sm: 1px !default;
-$badge-padding-y-lg: 4px !default;
+$badge-padding-x: 8px !default;
+$badge-padding-y: 3px !default;
+$badge-padding-y-sm: 2px !default;
+$badge-padding-y-lg: 5px !default;
 
 // ── Border Radius ────────────────────────────────────────────────────────────
 $badge-border-radius: 9999px !default; // pill by default
 
 // ── Icon ─────────────────────────────────────────────────────────────────────
 $badge-icon-size: 12px !default;
-$badge-inner-items-gap: 3px !default;
+$badge-inner-items-gap: 4px !default;
 
 // =============================================================================
 // Badge Variable Configuration

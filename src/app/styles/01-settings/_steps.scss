@@ -24,18 +24,18 @@ $steps-item-active-bg: var(--atomix-primary) !default;
 $steps-item-number-bg: var(--atomix-secondary-bg-subtle) !default;
 $steps-item-number-color: var(--atomix-tertiary-text-emphasis) !default;
 $steps-item-number-active-color: #ffffff !default;
-$steps-item-number-size: 28px !default;
-$steps-item-number-font-size: 0.8125rem !default; // 13px
+$steps-item-number-size: 32px !default;
+$steps-item-number-font-size: 0.875rem !default; // 14px
 $steps-item-number-border-radius: 9999px !default;
 
 // ── Item label typography ────────────────────────────────────────────────────
-$steps-item-font-size: 0.875rem !default; // 14px
-$steps-item-content-gap: 8px !default;
+$steps-item-font-size: 0.9375rem !default; // 15px
+$steps-item-content-gap: 10px !default;
 
 // ── Connector line — horizontal ──────────────────────────────────────────────
 $steps-line-height: 2px !default;
-$steps-line-width: 40px !default;
-$steps-gap: 12px !default;
+$steps-line-width: 44px !default;
+$steps-gap: 14px !default;
 
 // ── Connector line — vertical ────────────────────────────────────────────────
 $steps-line-height-vertical: 40px !default;

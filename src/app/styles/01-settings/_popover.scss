@@ -12,8 +12,8 @@
 
 // ── Geometry ─────────────────────────────────────────────────────────────────
 $popover-max-width: 320px !default;
-$popover-padding-x: 16px !default;
-$popover-padding-y: 14px !default;
+$popover-padding-x: 18px !default;
+$popover-padding-y: 16px !default;
 $popover-inner-gap-x: 12px !default;
 $popover-inner-gap-y: 10px !default;
 $popover-arrow-size: 10px !default;
@@ -22,7 +22,7 @@ $popover-arrow-offset: 8px !default;
 // ── Surface ──────────────────────────────────────────────────────────────────
 $popover-bg: var(--atomix-primary-bg-subtle) !default;
 $popover-border-radius: tok.$border-radius-xxl !default;
-$popover-box-shadow: tok.$box-shadow-md !default;
+$popover-box-shadow: tok.$box-shadow-lg !default;
 
 // =============================================================================
 // Popover Variable Configuration

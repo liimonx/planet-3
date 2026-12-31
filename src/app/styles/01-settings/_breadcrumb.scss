@@ -9,15 +9,15 @@
  */
 
 // ── Typography ───────────────────────────────────────────────────────────────
-$breadcrumb-font-size: 0.75rem !default; // 12px — compact trail label
+$breadcrumb-font-size: 0.8125rem !default; // 13px — compact trail label
 
 // ── Link Geometry ────────────────────────────────────────────────────────────
-$breadcrumb-link-padding-y: 2px !default;
+$breadcrumb-link-padding-y: 3px !default;
 $breadcrumb-link-padding-x: 0px !default;
 $breadcrumb-link-border-width: 0px !default; // no underline until hover
 
 // ── Spacing ──────────────────────────────────────────────────────────────────
-$breadcrumb-items-gap: 6px !default;
+$breadcrumb-items-gap: 8px !default;
 $breadcrumb-margin-bottom: 0px !default;
 
 // ── Surface ──────────────────────────────────────────────────────────────────
@@ -30,8 +30,8 @@ $breadcrumb-active-color: var(--atomix-body-color) !default;
 
 // ── Divider ──────────────────────────────────────────────────────────────────
 $breadcrumb-divider: "\203A" !default; // ›
-$breadcrumb-divider-size: 12px !default;
-$breadcrumb-divider-gap: 3px !default;
+$breadcrumb-divider-size: 14px !default;
+$breadcrumb-divider-gap: 4px !default;
 $breadcrumb-divider-color: var(--atomix-tertiary-text-emphasis) !default;
 $breadcrumb-divider-active-color: var(--atomix-tertiary-text-emphasis) !default;
 

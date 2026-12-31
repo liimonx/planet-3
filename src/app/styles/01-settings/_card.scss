@@ -11,25 +11,25 @@
 @use "./tokens" as tok;
 
 // ── Row-Layout Inner Spacing ──────────────────────────────────────────────────
-$card-row-spacer-y: 0.875rem !default; // 14px
-$card-row-spacer-x: 0.875rem !default; // 14px
+$card-row-spacer-y: 1rem !default; // 16px
+$card-row-spacer-x: 1rem !default; // 16px
 
 // ── Internal Vertical Rhythm ─────────────────────────────────────────────────
 $card-title-spacer-y: 0.5rem !default;
-$card-action-spacer-y: 0.875rem !default; // 14px
-$card-header-spacer-y: 0.875rem !default; // 14px
+$card-action-spacer-y: 1rem !default; // 16px
+$card-header-spacer-y: 1rem !default; // 16px
 
 // ── Typography ──────────────────────────────────────────────────────────────
 $card-title-color: var(--atomix-body-color) !default;
-$card-title-font-size: 1rem !default; // 16px — clear heading
+$card-title-font-size: 1.0625rem !default; // 17px — clear heading
 $card-text-color: var(--atomix-secondary-text-emphasis) !default;
-$card-text-font-size: 1rem !default;
+$card-text-font-size: 0.9375rem !default; // 15px — comfortable body
 
 // ── Borders & Radii ──────────────────────────────────────────────────────────
 $card-border-width: 1px !default;
-$card-border-color: var(--atomix-tertiary-bg-subtle) !default;
-$card-border-radius: 1rem !default;
-$card-image-border-radius: tok.$border-radius-xl !default;
+$card-border-color: var(--atomix-primary-border-subtle) !default;
+$card-border-radius: 1.25rem !default;
+$card-image-border-radius: tok.$border-radius-lg !default;
 
 // ── Shadows ──────────────────────────────────────────────────────────────────
 $card-boxshadow: tok.$box-shadow-xs !default;
@@ -42,8 +42,8 @@ $card-height: 100% !default;
 $card-width: 100% !default;
 
 // ── Icon Slot ────────────────────────────────────────────────────────────────
-$card-icon-size: 16px !default;
-$card-icon-padding: 0.75rem !default;
+$card-icon-size: 18px !default;
+$card-icon-padding: 0.625rem !default;
 $card-icon-bg: var(--atomix-brand-bg-subtle) !default;
 $card-icon-color: var(--atomix-brand-text-emphasis) !default;
 
